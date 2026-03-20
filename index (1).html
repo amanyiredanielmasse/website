@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Domus Dei Uganda — Technology for People</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- CERTIFICATE MODAL -->
+  <div class="modal-overlay" id="cert-modal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <span class="modal-title">Certificate of Registration — Domus Dei Uganda</span>
+        <button class="modal-close" onclick="closeCert()">✕</button>
+      </div>
+      <div class="modal-body">
+        <iframe src="certificate.pdf#view=FitH" title="Business Registration Certificate"></iframe>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       NAVIGATION
+  ============================================================ -->
+  <nav id="main-nav">
+    <div class="container">
+      <div class="inner">
+        <a href="#hero" class="logo-mark">
+          <img src="logo.png" alt="Domus Dei Uganda" class="logo-img">
+          Domus Dei Uganda
+        </a>
+        <ul class="nav-links">
+          <li><a href="#hero">Home</a></li>
+          <li><a href="#about-anchor">About</a></li>
+          <li><a href="#products-anchor">Products</a></li>
+          <li><a href="#tools-anchor">Community</a></li>
+          <li><a href="#contact-anchor">Contact</a></li>
+        </ul>
+        <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle day/night">
+          <span class="toggle-thumb" id="toggle-thumb">☀️</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ============================================================
+       HERO
+  ============================================================ -->
+  <section id="hero" class="scene">
+    <div class="hero-bg-circle c1"></div>
+    <div class="hero-bg-circle c2"></div>
+    <div class="container">
+      <div class="hero-grid">
+        <div class="hero-left">
+          <div class="hero-eyebrow">
+            <span class="pulse"></span>
+            Currently building · Kampala, Uganda
+          </div>
+          <h1 class="hero-title reveal">
+            Technology<br>that <em>serves</em><br>people.
+          </h1>
+          <p class="hero-sub reveal s1">
+            We design and build AI-powered products that solve real problems — in education, agriculture, business, and beyond. Accessible, affordable, and made with deep conviction.
+          </p>
+          <div class="hero-cta-group reveal s2">
+            <a href="#products-anchor" class="btn btn-gold">Explore our products →</a>
+            <a href="#about-anchor" class="btn btn-soft">Our story</a>
+          </div>
+        </div>
+
+        <div class="hero-right reveal s2">
+          <div class="hero-card-stack">
+            <div class="card hc1 neu-out">
+              <div class="hc-icon">📚</div>
+              <span class="hc-cat">Education</span>
+              <div class="hc-title">AMOOTI</div>
+              <p style="font-size:0.8rem;color:var(--text-soft);margin-top:0.25rem">AI study companion for NCDC curriculum</p>
+            </div>
+            <div class="card hc2">
+              <div class="hc-icon">🌿</div>
+              <span class="hc-cat">Agriculture</span>
+              <div class="hc-title">Digital Farm</div>
+            </div>
+            <div class="card hc3">
+              <div class="hc-icon">🏪</div>
+              <span class="hc-cat">Business</span>
+              <div class="hc-title">IBU Directory</div>
+            </div>
+
+            <div class="reg-badge neu-out reveal s3">
+              <strong>Registered Business</strong>
+              <span style="color:var(--text-soft);font-size:0.7rem">March 10, 2026 · Uganda</span><br>
+              <span class="reg-no">Reg. 80030890278759</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       PROOF
+  ============================================================ -->
+  <section class="layer" id="proof-anchor">
+    <div class="container">
+      <div class="section-label">our footprint</div>
+      <div class="stats-row">
+        <div class="stat-cell reveal s1">
+          <span class="stat-val">5</span>
+          <span class="stat-desc">Products live</span>
+        </div>
+        <div class="stat-cell reveal s2">
+          <span class="stat-val">4</span>
+          <span class="stat-desc">Sectors served</span>
+        </div>
+        <div class="stat-cell reveal s3">
+          <span class="stat-val">UG</span>
+          <span class="stat-desc">Built in Uganda</span>
+        </div>
+        <div class="clock-card reveal s4">
+          <div class="clock-title" id="ck-label">est. since april 7, 2026</div>
+          <div class="clock-display">
+            <div class="clock-unit"><span class="clock-digit" id="ck-yrs">00</span><span class="clock-lbl">yrs</span></div>
+            <span class="clock-sep">:</span>
+            <div class="clock-unit"><span class="clock-digit" id="ck-mos">00</span><span class="clock-lbl">mo</span></div>
+            <span class="clock-sep">:</span>
+            <div class="clock-unit"><span class="clock-digit" id="ck-days">00</span><span class="clock-lbl">days</span></div>
+            <span class="clock-sep">:</span>
+            <div class="clock-unit"><span class="clock-digit" id="ck-hrs">00</span><span class="clock-lbl">hrs</span></div>
+            <span class="clock-sep">:</span>
+            <div class="clock-unit"><span class="clock-digit" id="ck-mins">00</span><span class="clock-lbl">min</span></div>
+            <span class="clock-sep">:</span>
+            <div class="clock-unit"><span class="clock-digit" id="ck-secs">00</span><span class="clock-lbl">sec</span></div>
+          </div>
+          <div class="clock-subtitle">Propter Amorem Dei</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       WHAT WE STAND FOR
+  ============================================================ -->
+  <section class="layer" id="values-anchor">
+    <div class="container">
+      <div class="section-label">what we stand for</div>
+      <h2 style="margin-bottom:0.5rem">Built on conviction,<br><em class="italic gold">not just code.</em></h2>
+      <p style="max-width:520px;margin-bottom:3rem">We believe technology is not the goal — people are. Every line of code we write begins with a human question.</p>
+
+      <div class="values-grid">
+        <div class="value-card reveal s1">
+          <div class="value-icon">🎯</div>
+          <div>
+            <h3>Purpose-Driven</h3>
+            <p>Every product we build solves a real problem for real people. We do not build for building's sake.</p>
+          </div>
+        </div>
+        <div class="value-card reveal s2">
+          <div class="value-icon">🤝</div>
+          <div>
+            <h3>Ethical Innovation</h3>
+            <p>Technology that respects privacy, dignity, and human agency. We never lose sight of the person behind the screen.</p>
+          </div>
+        </div>
+        <div class="value-card reveal s3">
+          <div class="value-icon">🌍</div>
+          <div>
+            <h3>Community-First</h3>
+            <p>Success is measured by impact, not metrics. If our tools do not make life better, we have failed.</p>
+          </div>
+        </div>
+        <div class="value-card reveal s4">
+          <div class="value-icon">⚡</div>
+          <div>
+            <h3>Accessible by Design</h3>
+            <p>Built for real Ugandan conditions — low bandwidth, affordable devices, real constraints.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       PRODUCTS
+  ============================================================ -->
+  <section class="layer" id="products-anchor">
+    <div class="container">
+      <div class="section-label">what we've built</div>
+      <h2 style="margin-bottom:0.5rem">Products born from<br><em class="italic gold">real problems.</em></h2>
+      <p style="max-width:520px;margin-bottom:3rem">
+        We don't start with technology. We start with the question: <em>who is struggling, and why?</em>
+      </p>
+
+      <div class="products-grid">
+
+        <!-- Featured: AMOOTI -->
+        <a href="https://amooti.domusdeiug.com" target="_blank" rel="noopener" class="product-card featured reveal s1">
+          <span class="featured-badge">✦ flagship</span>
+          <div class="product-problem">
+            <div>
+              <div class="problem-label">the problem</div>
+              <div class="problem-text">"Quality education and individual attention is a luxury most Ugandan students cannot afford."</div>
+            </div>
+            <div class="product-body" style="padding:0">
+              <span class="product-cat">Education</span>
+              <span class="product-name">AMOOTI</span>
+              <p class="product-desc">An AI study companion trained on Uganda's new NCDC secondary curriculum — patient, always available, and as knowledgeable as your best teacher. Named in tribute to a mother who sat with her children every evening.</p>
+              <div class="product-arrow">Visit AMOOTI <span>→</span></div>
+            </div>
+          </div>
+        </a>
+
+        <!-- IBU -->
+        <a href="https://ibu.domusdeiug.com" target="_blank" rel="noopener" class="product-card reveal s2">
+          <div class="product-problem" style="padding:1.75rem 1.75rem 0">
+            <div class="problem-label">the problem</div>
+            <div class="problem-text">"Local businesses are invisible online — customers can't find them."</div>
+          </div>
+          <div class="product-body">
+            <span class="product-cat">Business</span>
+            <span class="product-name">IBU Directory</span>
+            <p class="product-desc">An AI-powered business directory connecting local service providers with customers across Uganda.</p>
+            <div class="product-arrow">Visit IBU <span>→</span></div>
+          </div>
+        </a>
+
+        <!-- Digital Farm -->
+        <a href="https://farm.domusdeiug.com" target="_blank" rel="noopener" class="product-card reveal s3">
+          <div class="product-problem" style="padding:1.75rem 1.75rem 0">
+            <div class="problem-label">the problem</div>
+            <div class="problem-text">"Small farms run on memory and guesswork. Records are lost. Losses are preventable."</div>
+          </div>
+          <div class="product-body">
+            <span class="product-cat">Agriculture</span>
+            <span class="product-name">Digital Farm</span>
+            <p class="product-desc">An offline-friendly farm records tool for poultry and small livestock operations.</p>
+            <div class="product-arrow">Visit Digital Farm <span>→</span></div>
+          </div>
+        </a>
+
+        <!-- E-Invite -->
+        <a href="https://einvite.domusdeiug.com" target="_blank" rel="noopener" class="product-card reveal s2">
+          <div class="product-problem" style="padding:1.75rem 1.75rem 0">
+            <div class="problem-label">the problem</div>
+            <div class="problem-text">"Paper invitations are wasteful, expensive, and always late."</div>
+          </div>
+          <div class="product-body">
+            <span class="product-cat">Productivity</span>
+            <span class="product-name">E-Invite</span>
+            <p class="product-desc">A mobile-first progressive web app for seamless, beautiful digital event invitations.</p>
+            <div class="product-arrow">Visit E-Invite <span>→</span></div>
+          </div>
+        </a>
+
+        <!-- AI Agent -->
+        <a href="https://agent.domusdeiug.com" target="_blank" rel="noopener" class="product-card reveal s3">
+          <div class="product-problem" style="padding:1.75rem 1.75rem 0">
+            <div class="problem-label">the problem</div>
+            <div class="problem-text">"Small businesses can't afford a customer service team."</div>
+          </div>
+          <div class="product-body">
+            <span class="product-cat">AI Solutions</span>
+            <span class="product-name">AI Customer Agent</span>
+            <p class="product-desc">AI-powered customer service agents providing personalised support for Ugandan businesses.</p>
+            <div class="product-arrow">Visit Agent <span>→</span></div>
+          </div>
+        </a>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       COMMUNITY TOOLS
+  ============================================================ -->
+  <section class="layer" id="tools-anchor">
+    <div class="container">
+      <div class="section-label">building for you</div>
+      <div class="tools-intro">
+        <h2 style="margin-bottom:0.75rem">Walking the talk.</h2>
+        <p>This is not just a company website — it is a place where you can actually do something useful. We build tools for the community because that is the kind of company we are. Free. Always.</p>
+      </div>
+
+      <div class="tools-grid">
+        <!-- Main tool panel -->
+        <div class="tool-panel">
+          <div class="tool-tab-bar">
+            <button class="tool-tab active" onclick="switchTool('budgetor', this)">💵 Budgetor</button>
+            <button class="tool-tab" onclick="switchTool('fire', this)">🔥 FIRE Calculator</button>
+          </div>
+
+          <!-- BUDGETOR -->
+          <div class="tool-content active" id="tool-budgetor">
+            <p style="font-size:0.85rem;color:var(--text-soft);margin-bottom:1.25rem">Enter your monthly figures in UGX. Numbers format automatically.</p>
+
+            <div class="budg-row">
+              <span class="budg-label" style="font-weight:600;color:var(--text)">Monthly Income</span>
+              <input class="budg-input" type="text" inputmode="numeric" id="b-income" placeholder="1,500,000" oninput="fmtInput(this);calcBudget()">
+            </div>
+            <div style="font-size:0.7rem;text-transform:uppercase;letter-spacing:0.1em;color:var(--gold);margin:0.75rem 0 0.5rem;font-weight:500">Expenses</div>
+            <div class="budg-row">
+              <span class="budg-label">Rent / Housing</span>
+              <input class="budg-input" type="text" inputmode="numeric" id="b-rent" placeholder="400,000" oninput="fmtInput(this);calcBudget()">
+            </div>
+            <div class="budg-row">
+              <span class="budg-label">Food & Groceries</span>
+              <input class="budg-input" type="text" inputmode="numeric" id="b-food" placeholder="250,000" oninput="fmtInput(this);calcBudget()">
+            </div>
+            <div class="budg-row">
+              <span class="budg-label">Transport</span>
+              <input class="budg-input" type="text" inputmode="numeric" id="b-transport" placeholder="100,000" oninput="fmtInput(this);calcBudget()">
+            </div>
+            <div class="budg-row">
+              <span class="budg-label">Airtime & Data</span>
+              <input class="budg-input" type="text" inputmode="numeric" id="b-data" placeholder="50,000" oninput="fmtInput(this);calcBudget()">
+            </div>
+            <div class="budg-row">
+              <span class="budg-label">School Fees / Tuition</span>
+              <input class="budg-input" type="text" inputmode="numeric" id="b-school" placeholder="200,000" oninput="fmtInput(this);calcBudget()">
+            </div>
+            <div class="budg-row">
+              <span class="budg-label">Child Care</span>
+              <input class="budg-input" type="text" inputmode="numeric" id="b-childcare" placeholder="150,000" oninput="fmtInput(this);calcBudget()">
+            </div>
+            <div class="budg-row">
+              <span class="budg-label">Medical / Health</span>
+              <input class="budg-input" type="text" inputmode="numeric" id="b-medical" placeholder="80,000" oninput="fmtInput(this);calcBudget()">
+            </div>
+            <div class="budg-row">
+              <span class="budg-label">Social / Entertainment</span>
+              <input class="budg-input" type="text" inputmode="numeric" id="b-social" placeholder="100,000" oninput="fmtInput(this);calcBudget()">
+            </div>
+            <div class="budg-row">
+              <span class="budg-label">Other Expenses</span>
+              <input class="budg-input" type="text" inputmode="numeric" id="b-other" placeholder="100,000" oninput="fmtInput(this);calcBudget()">
+            </div>
+
+            <div class="budg-result" id="budg-result-box" style="display:none">
+              <div class="budg-score" id="b-score">—</div>
+              <div class="budg-verdict" id="b-verdict"></div>
+              <div id="b-breakdown" style="margin-top:1.25rem;text-align:left"></div>
+            </div>
+            <div id="budg-placeholder" style="text-align:center;padding:1.5rem;color:var(--text-soft);font-size:0.85rem">
+              Fill in your income above to see your score
+            </div>
+          </div>
+
+          <!-- FIRE CALCULATOR -->
+          <div class="tool-content" id="tool-fire">
+            <p style="font-size:0.85rem;color:var(--text-soft);margin-bottom:1.5rem">FIRE = Financial Independence, Retire Early. How long until you can retire?</p>
+
+            <div class="budg-row">
+              <span class="budg-label">Current Age</span>
+              <input class="budg-input" type="number" id="f-age" placeholder="28" oninput="calcFire()">
+            </div>
+            <div class="budg-row">
+              <span class="budg-label">Monthly Income (UGX)</span>
+              <input class="budg-input" type="number" id="f-income" placeholder="2,000,000" oninput="calcFire()">
+            </div>
+            <div class="budg-row">
+              <span class="budg-label">Monthly Expenses (UGX)</span>
+              <input class="budg-input" type="number" id="f-expense" placeholder="1,200,000" oninput="calcFire()">
+            </div>
+            <div class="budg-row">
+              <span class="budg-label">Current Savings (UGX)</span>
+              <input class="budg-input" type="number" id="f-savings" placeholder="5,000,000" oninput="calcFire()">
+            </div>
+            <div class="budg-row">
+              <span class="budg-label">Expected Return (%/yr)</span>
+              <input class="budg-input" type="number" id="f-return" placeholder="8" oninput="calcFire()">
+            </div>
+
+            <div class="fire-result" id="fire-result" style="display:none">
+              <div class="fire-row"><span class="label">FIRE Number (25× expenses)</span><span class="val" id="f-firenum">—</span></div>
+              <div class="fire-row"><span class="label">Years to FIRE</span><span class="val" id="f-years">—</span></div>
+              <div class="fire-row"><span class="label">Retirement Age</span><span class="val" id="f-retage">—</span></div>
+              <div class="fire-row"><span class="label">Monthly Savings Rate</span><span class="val" id="f-rate">—</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Coming soon slot -->
+        <div style="display:flex;flex-direction:column;gap:1.5rem">
+          <div class="coming-soon">
+            <div class="cs-icon">⚙️</div>
+            <h3 style="margin-bottom:0.5rem;font-size:1.1rem">Next tool incoming</h3>
+            <p style="font-size:0.85rem">We're always building something new for the community.<br>Check back soon.</p>
+          </div>
+          <div class="tool-panel" style="text-align:center;padding:1.5rem">
+            <p style="font-size:0.8rem;color:var(--text-soft);margin:0">These tools are free, always.<br>
+            <em style="font-family:var(--font-display);color:var(--gold)">Because that is the kind of company we are.</em></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       ABOUT / FOUNDER
+  ============================================================ -->
+  <section class="layer" id="about-anchor">
+    <div class="container">
+      <div class="section-label">the founder's note</div>
+      <div class="founder-layout">
+
+        <div class="founder-portrait reveal">
+          <div class="founder-img-wrap">
+            <img src="headshot.png" alt="Amanyire Daniel, Founder" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+            <div class="founder-img-placeholder" style="display:none">🧑🏾‍💻</div>
+          </div>
+          <button class="btn btn-soft cert-btn" onclick="openCert()">
+            📋 View Registration Certificate
+          </button>
+          <div class="miic-badge">
+            <strong>Makerere Innovation & Incubation Centre</strong>
+            A startup under MIIC — Makerere University, Kampala
+          </div>
+        </div>
+
+        <div class="founder-note reveal s2">
+          <h3 class="note-header">A note from the founder.</h3>
+          <span class="note-role">Amanyire Daniel — Founder & Lead Developer</span>
+
+          <div class="note-body">
+            <p>
+              Domus Dei Uganda was born from a simple, honest observation: the most powerful technology in the world often does not adequately touch the communities that need it most. In Uganda and across most of Africa, brilliant minds are held back — not by lack of ambition, but by lack of access to tools that work in their context.
+            </p>
+            <p>
+              I started building not from technical knowledge, but from need. I am, first and foremost, an educationist — a teacher who learnt to write code because the problems I saw around me demanded it. AMOOTI was named after my late mother, Nyangoma Catherine Amooti, who every evening after work would sit with us and help us understand what we had learnt that day. That is the spirit behind everything we build here: patient, present, and purposeful.
+            </p>
+            <p>
+              This is not a company that talks about impact. We build tools that create it — a business directory for the trader who cannot be found online, a farm assistant for the farmer who loses records, an AI tutor for the student who cannot afford extra lessons. And on this very page, free tools for your financial health — because that is who we are.
+            </p>
+            <p>
+              We are a startup, freshly registered, full of conviction and short on sleep. But we believe deeply that AI is not something that will happen to Africa — it is something Africa can <em>lead</em>, if we build with intention.
+            </p>
+          </div>
+
+          <div class="note-sign">
+            <div class="name">Amanyire Daniel</div>
+            <div style="font-size:0.8rem;color:var(--text-soft);margin-bottom:0.25rem">Founder, Domus Dei Uganda</div>
+            <div class="propter">Propter Amorem Dei</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       CONTACT
+  ============================================================ -->
+  <section class="layer" id="contact-anchor">
+    <div class="container">
+      <div class="section-label">reach us</div>
+      <h2 style="margin-bottom:0.5rem">Let's build<br><em class="italic gold">something together.</em></h2>
+      <p style="max-width:480px;margin-bottom:3rem">Have a problem we can solve? A project that aligns with our mission? We want to hear from you.</p>
+
+      <div class="contact-layout">
+        <div class="contact-form-wrap reveal">
+          <form onsubmit="handleContact(event)">
+            <div class="form-row">
+              <label class="form-label">Your Name</label>
+              <input class="form-input" type="text" id="c-name" placeholder="Akello Sarah" required>
+            </div>
+            <div class="form-row">
+              <label class="form-label">Email Address</label>
+              <input class="form-input" type="email" id="c-email" placeholder="sarah@example.com" required>
+            </div>
+            <div class="form-row">
+              <label class="form-label">Your Message</label>
+              <textarea class="form-textarea" id="c-msg" placeholder="Tell us about the problem you're trying to solve..." required></textarea>
+            </div>
+            <button type="submit" class="btn btn-gold" style="width:100%;justify-content:center">
+              Send Message →
+            </button>
+          </form>
+        </div>
+
+        <div class="contact-channels reveal s2">
+          <a href="/cdn-cgi/l/email-protection#1179747d7d7e51757e7c646275747864763f727e7c" class="channel-card">
+            <div class="channel-icon">✉️</div>
+            <div>
+              <div class="channel-name">Email</div>
+              <div class="channel-val"><span class="__cf_email__" data-cfemail="90f8f5fcfcffd0f4fffde5e3f4f5f9e5f7bef3fffd">[email&#160;protected]</span></div>
+            </div>
+          </a>
+          <a href="https://wa.me/256703619256" target="_blank" rel="noopener" class="channel-card">
+            <div class="channel-icon">💬</div>
+            <div>
+              <div class="channel-name">WhatsApp</div>
+              <div class="channel-val">+256 703 619 256</div>
+            </div>
+          </a>
+          <a href="https://linkedin.com/in/amanyire-daniel-38192a202/" target="_blank" rel="noopener" class="channel-card">
+            <div class="channel-icon">💼</div>
+            <div>
+              <div class="channel-name">LinkedIn</div>
+              <div class="channel-val">Amanyire Daniel</div>
+            </div>
+          </a>
+          <a href="https://t.me/ugagentBot" target="_blank" rel="noopener" class="channel-card">
+            <div class="channel-icon">🤖</div>
+            <div>
+              <div class="channel-name">AI Agent on Telegram</div>
+              <div class="channel-val">Talk to our bot</div>
+            </div>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       FOOTER
+  ============================================================ -->
+  <footer>
+    <div class="container">
+      <div class="footer-logo">Domus Dei Uganda</div>
+      <p style="margin-bottom:0.5rem">Registered in Uganda · March 2026 · Reg. No. 80030890278759</p>
+      <p>A startup under Makerere Innovation & Incubation Centre · <em style="font-family:var(--font-display);color:var(--gold)">Propter Amorem Dei</em></p>
+    </div>
+  </footer>
+
+  <!-- ============================================================
+       JAVASCRIPT
+  ============================================================ -->
+    <script src="app.js"></script>
+
+</body>
+</html>
