@@ -493,7 +493,7 @@
     }
     .quote-rotator {
       position: relative;
-      height: 70px;
+      min-height: 130px;
       overflow: hidden;
       display: flex;
       align-items: center;
@@ -509,6 +509,7 @@
       color: var(--text-soft);
       font-style: italic;
       line-height: 1.4;
+      z-index: 1;
     }
     
     /* Active quote (centered) */
@@ -1589,15 +1590,15 @@
       <div class="section-label">our footprint</div>
       <div class="stats-row">
         <div class="stat-cell reveal s1">
-          <span class="stat-val">AI-First Products</span>
+          <span class="stat-val" style="font-size:1.8rem;line-height:1.2">AI First</span>
           <span class="stat-desc">Intelligent solutions that learn and adapt</span>
         </div>
         <div class="stat-cell reveal s2">
-          <span class="stat-val">Built for Africa</span>
+          <span class="stat-val" style="font-size:1.8rem;line-height:1.2">Built for Africa</span>
           <span class="stat-desc">Offline-ready, low-bandwidth optimized</span>
         </div>
         <div class="stat-cell reveal s3">
-          <span class="stat-val" style="font-size:1.8rem;line-height:1.2">Community-Driven</span>
+          <span class="stat-val" style="font-size:1.8rem;line-height:1.2">Community Driven</span>
           <span class="stat-desc">Solving problems that matter locally</span>
         </div>
         <div class="clock-card reveal s4">
@@ -2144,7 +2145,7 @@
       set('ck-secs', remSec);
 
       const lbl = document.getElementById('ck-label');
-      if (lbl) lbl.textContent = 'est. since march 10, 2026';
+      if (lbl) lbl.textContent = 'Est.';
     }
 
     updateClock();
