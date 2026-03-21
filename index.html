@@ -1354,8 +1354,12 @@
     }
 
     @media (max-width: 768px) {
-      .mobile-menu-backdrop { display: block; }
+      .hero-grid { grid-template-columns: 1fr; }
       .hero-card-stack { display: none; }
+      .hero-eyebrow { margin-left: auto; margin-right: auto; }
+      .hero-cta-group { justify-content: center; }
+      .hero-sub { max-width: 100%; }
+      .mobile-menu-backdrop { display: block; }
       .values-grid { grid-template-columns: 1fr; }
       .products-grid { grid-template-columns: 1fr; }
       .product-card.featured { grid-column: span 1; }
@@ -1602,13 +1606,23 @@
 
   <!-- CERTIFICATE MODAL -->
   <div class="modal-overlay" id="cert-modal">
-    <div class="modal-box">
+    <div class="modal-box" style="height:auto;max-width:480px;">
       <div class="modal-header">
         <span class="modal-title">Certificate of Registration — Domus Dei Uganda</span>
         <button class="modal-close" onclick="closeCert()">✕</button>
       </div>
-      <div class="modal-body">
-        <iframe src="certificate.pdf#view=FitH" title="Business Registration Certificate"></iframe>
+      <div style="padding:2.5rem;text-align:center;">
+        <div style="font-size:3rem;margin-bottom:1rem;">📋</div>
+        <p style="margin-bottom:1.75rem;font-size:0.95rem;color:var(--text-mid);line-height:1.7;">
+          Our Certificate of Business Registration is available as a PDF document.<br>
+          Click below to open it in a new tab.
+        </p>
+        <a href="certificate.pdf" target="_blank" rel="noopener" class="btn btn-gold" style="display:inline-flex;justify-content:center;" onclick="closeCert()">
+          Open Certificate PDF →
+        </a>
+        <p style="margin-top:1.25rem;font-size:0.78rem;color:var(--text-soft);">
+          Opens at domusdeiug.com/certificate.pdf
+        </p>
       </div>
     </div>
   </div>
@@ -2143,11 +2157,11 @@
         </div>
 
         <div class="contact-channels reveal s2">
-          <a href="/cdn-cgi/l/email-protection#0d64636b624d696260787e696864786a236e6260" class="channel-card">
+          <a href="mailto:info@domusdeiug.com" class="channel-card">
             <div class="channel-icon">✉️</div>
             <div>
               <div class="channel-name">Email</div>
-              <div class="channel-val"><span class="__cf_email__" data-cfemail="6900070f06290d06041c1a0d0c001c0e470a0604">[email&#160;protected]</span></div>
+              <div class="channel-val">info@domusdeiug.com</div>
             </div>
           </a>
           <a href="https://wa.me/256703619256" target="_blank" rel="noopener" class="channel-card">
@@ -2191,7 +2205,7 @@
   <!-- ============================================================
        JAVASCRIPT
   ============================================================ -->
-  <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+  <script>
 /* ---- Theme ---- */
     function toggleTheme() {
       document.body.classList.toggle('night');
