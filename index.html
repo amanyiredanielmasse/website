@@ -1893,7 +1893,7 @@
         </a>
 
         <!-- IBU -->
-        <a href="https://ibu.domusdeiug.com" target="_blank" rel="noopener" class="product-card reveal s2">
+        <a href="https://ibudirectory.domusdeiug.com" target="_blank" rel="noopener" class="product-card reveal s2">
           <div class="product-problem" style="padding:1.75rem 1.75rem 0">
             <div class="problem-label">the problem</div>
             <div class="problem-text">"Local businesses are often invisible online, customers struggle to find them when they search. 
@@ -1911,7 +1911,7 @@
         </a>
 
         <!-- Digital Farm -->
-        <a href="https://farm.domusdeiug.com" target="_blank" rel="noopener" class="product-card reveal s3">
+        <a href="https://farmagent.domusdeiug.com" target="_blank" rel="noopener" class="product-card reveal s3">
           <div class="product-problem" style="padding:1.75rem 1.75rem 0">
             <div class="problem-label">the problem</div>
             <div class="problem-text">"Farms often run on memory and guesswork. Records are rarely kept, and when they are, 
@@ -1928,7 +1928,7 @@
         </a>
 
         <!-- E-Invite -->
-        <a href="https://einvite.domusdeiug.com" target="_blank" rel="noopener" class="product-card reveal s2">
+        <a href="https://e-invite.domusdeiug.com" target="_blank" rel="noopener" class="product-card reveal s2">
           <div class="product-problem" style="padding:1.75rem 1.75rem 0">
             <div class="problem-label">the problem</div>
             <div class="problem-text">"Paper invitations are wasteful, expensive, sometimes late, and a wreck to the environment. 
@@ -1945,7 +1945,7 @@
         </a>
 
         <!-- AI Agent -->
-        <a href="https://agent.domusdeiug.com" target="_blank" rel="noopener" class="product-card reveal s3">
+        <a href="https://ugagent.domusdeiug.com" target="_blank" rel="noopener" class="product-card reveal s3">
           <div class="product-problem" style="padding:1.75rem 1.75rem 0">
             <div class="problem-label">the problem</div>
             <div class="problem-text">"Businesses often rely on static websites or basic chatbots that struggle to truly help when a customer 
@@ -2006,7 +2006,7 @@
               <input class="budg-input" type="text" inputmode="numeric" id="b-transport" placeholder="100,000" oninput="fmtInput(this);calcBudget()">
             </div>
             <div class="budg-row">
-              <span class="budg-label">Airtime & Data</span>
+              <span class="budg-label">Utilities</span>
               <input class="budg-input" type="text" inputmode="numeric" id="b-data" placeholder="50,000" oninput="fmtInput(this);calcBudget()">
             </div>
             <div class="budg-row">
@@ -2557,13 +2557,46 @@
     }
 
     /* ---- Contact ---- */
-    function handleContact(e) {
+    async function handleContact(e) {
       e.preventDefault();
+
+      const FORMSPREE_URL = 'https://formspree.io/f/mreyvlke'; // <- paste your Formspree URL here
+
+      const btn   = e.target.querySelector('button[type="submit"]');
       const name  = document.getElementById('c-name').value;
       const email = document.getElementById('c-email').value;
       const msg   = document.getElementById('c-msg').value;
-      // (contact handler body — placeholder so file closes cleanly)
-      alert('Thank you, ' + name + '! We will be in touch.');
+
+      btn.disabled = true;
+      btn.textContent = 'Sending…';
+
+      try {
+        const res = await fetch(FORMSPREE_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify({ name, email, message: msg })
+        });
+        if (res.ok) {
+          btn.textContent = '✓ Message sent!';
+          btn.style.background = 'linear-gradient(145deg,#22c55e,#16a34a)';
+          e.target.reset();
+          setTimeout(function() {
+            btn.disabled = false;
+            btn.textContent = 'Send Message →';
+            btn.style.background = '';
+          }, 4000);
+        } else {
+          throw new Error('Server error');
+        }
+      } catch(err) {
+        btn.disabled = false;
+        btn.textContent = 'Failed — try again';
+        btn.style.background = 'linear-gradient(145deg,#ef4444,#dc2626)';
+        setTimeout(function() {
+          btn.textContent = 'Send Message →';
+          btn.style.background = '';
+        }, 3000);
+      }
     }
 
     /* ============================================================
