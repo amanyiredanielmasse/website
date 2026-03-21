@@ -14,6 +14,8 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Domus Dei Uganda — Technology for People">
   <meta name="twitter:description" content="AI-powered products solving real problems across Africa.">
+  <!-- Favicon — inline SVG so it works without a server file -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23e0e5ec'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia%2C serif' font-size='36' font-weight='600' fill='%23b8860b'%3EDD%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
@@ -458,54 +460,60 @@
     /* Quote Rotator */
     .quote-rotator {
       position: absolute;
-      bottom: 30px; right: 0;
-      width: 290px;
-      min-height: 80px;
+      bottom: 20px; right: 0;
+      width: 320px;
       background: var(--bg);
       box-shadow: var(--neu-out);
       border-radius: var(--r);
       z-index: 4;
-      overflow: hidden;
-      padding: 1.25rem 1.4rem 1.1rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.6rem;
+      padding: 1.6rem 1.6rem 2.2rem;
     }
 
     .quote-rotator::before {
       content: '\201C';
       font-family: var(--font-display);
-      font-size: 3.5rem;
+      font-size: 5rem;
       line-height: 1;
       color: var(--gold);
-      opacity: 0.25;
+      opacity: 0.18;
       position: absolute;
-      top: 0.1rem;
-      left: 0.8rem;
+      top: -0.3rem;
+      left: 0.9rem;
       pointer-events: none;
+    }
+
+    /* clipping window — this stays in flow so the card grows with it */
+    .quote-viewport {
+      position: relative;
+      overflow: hidden;
+      /* height is set dynamically by JS */
+      transition: height 0.55s cubic-bezier(0.22,1,0.36,1);
     }
 
     .quote-slide {
       display: flex;
       flex-direction: column;
-      gap: 0.5rem;
-      position: absolute;
-      inset: 0;
-      padding: 1.25rem 1.4rem 1.1rem;
-      padding-top: 1.6rem;
+      gap: 0.55rem;
+      padding-top: 0.6rem;
+      width: 100%;
 
       /* entry state — slide in from right */
+      position: absolute;
+      top: 0; left: 0; right: 0;
       transform: translateX(110%);
       opacity: 0;
       transition: transform 0.55s cubic-bezier(0.22,1,0.36,1), opacity 0.45s ease;
     }
 
+    /* first/active slide sits in flow to size the viewport */
     .quote-slide.active {
+      position: relative;
       transform: translateX(0);
       opacity: 1;
     }
 
     .quote-slide.exit {
+      position: absolute;
       transform: translateX(-110%);
       opacity: 0;
       transition: transform 0.45s cubic-bezier(0.55,0,0.85,0.15), opacity 0.35s ease;
@@ -514,13 +522,13 @@
     .quote-text {
       font-family: var(--font-display);
       font-style: italic;
-      font-size: 0.82rem;
-      line-height: 1.6;
+      font-size: 1rem;
+      line-height: 1.65;
       color: var(--text);
     }
 
     .quote-author {
-      font-size: 0.68rem;
+      font-size: 0.72rem;
       font-weight: 500;
       text-transform: uppercase;
       letter-spacing: 0.1em;
@@ -530,15 +538,15 @@
     /* dots */
     .quote-dots {
       position: absolute;
-      bottom: 0.55rem;
-      right: 1rem;
+      bottom: 0.7rem;
+      right: 1.2rem;
       display: flex;
-      gap: 4px;
+      gap: 5px;
       z-index: 5;
     }
 
     .quote-dot {
-      width: 5px; height: 5px;
+      width: 6px; height: 6px;
       border-radius: 50%;
       background: var(--text-soft);
       opacity: 0.3;
@@ -1541,7 +1549,9 @@
             </div>
 
             <div class="quote-rotator reveal s3" id="quoteRotator">
-              <!-- slides injected by JS -->
+              <div class="quote-viewport" id="quoteViewport">
+                <!-- slides injected by JS -->
+              </div>
               <div class="quote-dots" id="quoteDots"></div>
             </div>
           </div>
@@ -2327,48 +2337,70 @@
         }
       ];
 
-      const container = document.getElementById('quoteRotator');
-      const dotsEl    = document.getElementById('quoteDots');
-      if (!container || !dotsEl) return;
+      const viewport = document.getElementById('quoteViewport');
+      const dotsEl   = document.getElementById('quoteDots');
+      if (!viewport || !dotsEl) return;
 
-      let current  = 0;
-      let timer    = null;
+      let current   = 0;
+      let timer     = null;
       let animating = false;
 
-      // Build slide elements
-      const slides = QUOTES.map((q, i) => {
+      // Build slide elements — append into viewport
+      const slides = QUOTES.map(function (q) {
         const div = document.createElement('div');
         div.className = 'quote-slide';
         div.innerHTML =
           '<span class="quote-text">' + q.text + '</span>' +
           '<span class="quote-author">— ' + q.author + '</span>';
-        container.insertBefore(div, dotsEl);
+        viewport.appendChild(div);
         return div;
       });
 
       // Build dots
-      const dots = QUOTES.map((_, i) => {
+      const dots = QUOTES.map(function (_, i) {
         const d = document.createElement('div');
         d.className = 'quote-dot';
         dotsEl.appendChild(d);
         return d;
       });
 
+      // Set viewport height to match a given slide's natural height
+      function setViewportHeight(slideEl) {
+        // Temporarily make it position:relative to measure
+        slideEl.style.position = 'relative';
+        const h = slideEl.offsetHeight;
+        slideEl.style.position = '';
+        viewport.style.height = h + 'px';
+      }
+
       function show(index) {
         if (animating) return;
         animating = true;
 
-        const prev = current;
-        current = (index + QUOTES.length) % QUOTES.length;
+        const prev    = current;
+        current       = (index + QUOTES.length) % QUOTES.length;
+        const nextEl  = slides[current];
 
-        // exit previous
+        // Pre-measure the incoming slide before animating
+        // Place it off-screen but in flow temporarily
+        nextEl.style.visibility = 'hidden';
+        nextEl.style.position   = 'relative';
+        nextEl.style.transform  = 'none';
+        const newH = nextEl.offsetHeight;
+        nextEl.style.visibility = '';
+        nextEl.style.position   = '';
+        nextEl.style.transform  = '';
+
+        // Animate viewport height
+        viewport.style.height = newH + 'px';
+
+        // Exit previous
         slides[prev].classList.add('exit');
         dots[prev].classList.remove('on');
 
-        // small delay before entry so exit transition is visible
         setTimeout(function () {
           slides[prev].classList.remove('active', 'exit');
-          slides[current].classList.add('active');
+          nextEl.classList.add('active');
           dots[current].classList.add('on');
           animating = false;
         }, 460);
@@ -2378,15 +2410,21 @@
 
       function startTimer() {
         clearInterval(timer);
-        timer = setInterval(next, 7000); // 5 s dwell + ~2 s transition
+        timer = setInterval(next, 7000);
       }
 
-      // Initialise first slide
+      // Initialise — activate first slide and set initial height
       slides[0].classList.add('active');
       dots[0].classList.add('on');
+
+      // Set initial viewport height after paint
+      requestAnimationFrame(function () {
+        viewport.style.height = slides[0].offsetHeight + 'px';
+      });
+
       startTimer();
 
-      // Clicking a dot jumps to that quote
+      // Dot navigation
       dots.forEach(function (d, i) {
         d.style.cursor = 'pointer';
         d.addEventListener('click', function () {
