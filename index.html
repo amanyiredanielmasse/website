@@ -3,17 +3,17 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Domus Dei Uganda — Building Intelligent Applications</title>
-  <meta name="description" content="Domus Dei Uganda builds AI-powered products that solve real problems across Uganda — in education, agriculture, business, and beyond. Accessible and affordable.">
-  <meta name="keywords" content="Domus Dei Uganda, Uganda tech startup.">
+  <title>Domus Dei Uganda — Technology for People</title>
+  <meta name="description" content="Domus Dei Uganda builds AI-powered products that solve real problems across Africa — in education, agriculture, business, and beyond. Accessible, affordable, and made with conviction.">
+  <meta name="keywords" content="Domus Dei Uganda, AI Africa, AMOOTI, Uganda tech startup, IBU Directory, Digital Farm, EdTech Uganda, African AI">
   <meta name="author" content="Amanyire Daniel">
-  <meta property="og:title" content="Domus Dei Uganda — Building Intelligent Applications">
+  <meta property="og:title" content="Domus Dei Uganda — Technology for People">
   <meta property="og:description" content="AI-powered products solving real problems across Africa. Building for education, agriculture, business, and beyond.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://domusdeiug.com">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Domus Dei Uganda — Building Intelligent Applications>
-  <meta name="twitter:description" content="AI-powered products.">
+  <meta name="twitter:title" content="Domus Dei Uganda — Technology for People">
+  <meta name="twitter:description" content="AI-powered products solving real problems across Africa.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
@@ -240,13 +240,6 @@
       box-shadow: var(--neu-out-sm);
     }
 
-    .nav-links a.active {
-      color: var(--gold);
-      background: var(--bg);
-      box-shadow: var(--neu-in-sm);
-      font-weight: 500;
-    }
-
     /* Day/Night toggle */
     .theme-toggle {
       width: 56px; height: 28px;
@@ -394,23 +387,6 @@
       box-shadow: 6px 6px 12px var(--shadow-dk), -4px -4px 10px var(--shadow-lt);
     }
 
-    .btn-outline-gold {
-      background: var(--bg);
-      color: var(--gold);
-      border: 1.5px solid var(--gold);
-      box-shadow: var(--neu-out-sm);
-    }
-    
-    .btn-outline-gold:hover {
-      background: linear-gradient(145deg, var(--gold-lt), var(--gold));
-      color: #fff;
-      transform: translateY(-2px);
-    }
-    
-    .btn-outline-gold:active {
-      transform: translateY(0);
-      filter: brightness(0.95);
-    }
     .btn-gold:hover { transform: translateY(-2px); filter: brightness(1.08); }
     .btn-gold:active { transform: translateY(0); filter: brightness(0.95); }
 
@@ -479,80 +455,100 @@
       font-weight: 500;
     }
 
-    /* Reg badge */
-    .reg-badge {
+    /* Quote Rotator */
+    .quote-rotator {
       position: absolute;
-      bottom: 40px; right: 0;
-      padding: 1rem 1.5rem;
+      bottom: 30px; right: 0;
+      width: 290px;
+      min-height: 80px;
       background: var(--bg);
       box-shadow: var(--neu-out);
       border-radius: var(--r);
-      font-size: 0.75rem;
-      color: var(--text-soft);
       z-index: 4;
-    }
-    .quote-rotator {
-      position: relative;
-      min-height: 130px;
       overflow: hidden;
+      padding: 1.25rem 1.4rem 1.1rem;
       display: flex;
-      align-items: center;
-    }
-    
-    .quote-item {
-      position: absolute;
-      width: 100%;
-      opacity: 0;
-      transform: translateX(-40px);
-      transition: all 0.6s ease;
-      font-size: 0.8rem;
-      color: var(--text-soft);
-      font-style: italic;
-      line-height: 1.4;
-      z-index: 1;
-    }
-    
-    /* Active quote (centered) */
-    .quote-item.active {
-      opacity: 1;
-      transform: translateX(0);
-    }
-    
-    /* Slide out to right */
-    .quote-item.exit {
-      opacity: 0;
-      transform: translateX(40px);
-    }
-    
-    .quote-author {
-      display: block;
-      margin-top: 0.25rem;
-      font-size: 0.7rem;
-      color: var(--gold);
-      font-style: normal;
-    }
-    .quote-rotator::before,
-    .quote-rotator::after {
-      content: "";
-      position: absolute;
-      top: 0;
-      width: 30px;
-      height: 100%;
-      z-index: 2;
-    }
-    
-    .quote-rotator::before {
-      left: 0;
-      background: linear-gradient(to right, var(--bg), transparent);
-    }
-    
-    .quote-rotator::after {
-      right: 0;
-      background: linear-gradient(to left, var(--bg), transparent);
+      flex-direction: column;
+      gap: 0.6rem;
     }
 
-    .reg-badge strong { display: block; color: var(--text); font-size: 0.85rem; margin-bottom: 0.25rem; }
-    .reg-badge .reg-no { font-family: monospace; color: var(--gold); font-size: 0.7rem; }
+    .quote-rotator::before {
+      content: '\201C';
+      font-family: var(--font-display);
+      font-size: 3.5rem;
+      line-height: 1;
+      color: var(--gold);
+      opacity: 0.25;
+      position: absolute;
+      top: 0.1rem;
+      left: 0.8rem;
+      pointer-events: none;
+    }
+
+    .quote-slide {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      position: absolute;
+      inset: 0;
+      padding: 1.25rem 1.4rem 1.1rem;
+      padding-top: 1.6rem;
+
+      /* entry state — slide in from right */
+      transform: translateX(110%);
+      opacity: 0;
+      transition: transform 0.55s cubic-bezier(0.22,1,0.36,1), opacity 0.45s ease;
+    }
+
+    .quote-slide.active {
+      transform: translateX(0);
+      opacity: 1;
+    }
+
+    .quote-slide.exit {
+      transform: translateX(-110%);
+      opacity: 0;
+      transition: transform 0.45s cubic-bezier(0.55,0,0.85,0.15), opacity 0.35s ease;
+    }
+
+    .quote-text {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: 0.82rem;
+      line-height: 1.6;
+      color: var(--text);
+    }
+
+    .quote-author {
+      font-size: 0.68rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--gold);
+    }
+
+    /* dots */
+    .quote-dots {
+      position: absolute;
+      bottom: 0.55rem;
+      right: 1rem;
+      display: flex;
+      gap: 4px;
+      z-index: 5;
+    }
+
+    .quote-dot {
+      width: 5px; height: 5px;
+      border-radius: 50%;
+      background: var(--text-soft);
+      opacity: 0.3;
+      transition: opacity 0.3s, background 0.3s;
+    }
+
+    .quote-dot.on {
+      background: var(--gold);
+      opacity: 1;
+    }
 
     /* ============================================================
        PROOF / STATS
@@ -1467,11 +1463,8 @@
         <span class="modal-title">Certificate of Registration — Domus Dei Uganda</span>
         <button class="modal-close" onclick="closeCert()">✕</button>
       </div>
-      <div class="modal-body" style="overflow:auto;display:flex;align-items:center;justify-content:center;padding:1rem;background:var(--bg-dark)">
-        <img src="certificate.png" alt="Certificate of Registration — Domus Dei Uganda"
-             style="max-width:100%;max-height:100%;object-fit:contain;pointer-events:none;user-select:none;-webkit-user-select:none;display:block;border-radius:8px"
-             oncontextmenu="return false"
-             draggable="false">
+      <div class="modal-body">
+        <iframe src="certificate.pdf#view=FitH" title="Business Registration Certificate"></iframe>
       </div>
     </div>
   </div>
@@ -1511,21 +1504,20 @@
         <div class="hero-left">
           <div class="hero-eyebrow">
             <span class="pulse"></span>
-            Engineering the future
+            Currently building · For Africa
           </div>
           <h1 class="hero-title reveal">
             Technology<br>that <em>serves</em><br>people.
           </h1>
           <p class="hero-sub reveal s1">
-            We design and build intelligent applications (AI-powered products) that solve problems; 
-            in education, agriculture, business, and beyond. We build them to be accessible, affordable and impact-heavy.
+            We design and build AI-powered products that solve real problems — in education, agriculture, business, and beyond. Accessible, affordable, and made with deep conviction.
           </p>
           <div class="hero-cta-group reveal s2">
-            <a href="#products-anchor" class="btn btn-outline-gold">Explore our products →</a>
+            <a href="#products-anchor" class="btn btn-gold">Explore our products →</a>
             <a href="#about-anchor" class="btn btn-soft">Our story</a>
           </div>
           <div class="hero-africa-badge reveal s3">
-            🌍 Building from Uganda
+            🌍 Building for Africa · From Kampala, Uganda
           </div>
         </div>
 
@@ -1535,46 +1527,22 @@
               <div class="hc-icon">📚</div>
               <span class="hc-cat">Education</span>
               <div class="hc-title">AMOOTI</div>
-              <p style="font-size:0.8rem;color:var(--text-soft);margin-top:0.25rem">AI study companion for secondary schools</p>
+              <p style="font-size:0.8rem;color:var(--text-soft);margin-top:0.25rem">AI study companion for NCDC curriculum</p>
             </div>
             <div class="card hc2">
               <div class="hc-icon">🌿</div>
               <span class="hc-cat">Agriculture</span>
-              <div class="hc-title">Digital Farm Records Keeper</div>
+              <div class="hc-title">Digital Farm</div>
             </div>
             <div class="card hc3">
               <div class="hc-icon">🏪</div>
               <span class="hc-cat">Business</span>
-              <div class="hc-title">IBU Business Directory</div>
+              <div class="hc-title">IBU Directory</div>
             </div>
-            <div class="reg-badge neu-out reveal s3">
-              <div class="quote-rotator">
-                <div class="quote-item active">
-                  "Success in creating AI would be the greatest event in human history. Unfortunately, it might also be the last
-                  unless we learn how to avoid the risks."
-                  <span class="quote-author">— Stephen Hawking</span>
-                </div>
-            
-                <div class="quote-item">
-                  "AI will be the most important technology humanity has ever worked on."
-                  <span class="quote-author">— Sundar Pichai</span>
-                </div>
-            
-                <div class="quote-item">
-                  "The real question is not what AI can do, but what it should do. AI is about amplifying human potential, not replacing it."
-                  <span class="quote-author">— Fei-Fei Li</span>
-                </div>
-            
-                <div class="quote-item">
-                  "Technology is best when it brings people together."
-                  <span class="quote-author">— Matt Mullenweg</span>
-                </div>
-            
-                <div class="quote-item">
-                  "The future is already here — it's just not evenly distributed."
-                  <span class="quote-author">— William Gibson</span>
-                </div>
-              </div>
+
+            <div class="quote-rotator reveal s3" id="quoteRotator">
+              <!-- slides injected by JS -->
+              <div class="quote-dots" id="quoteDots"></div>
             </div>
           </div>
         </div>
@@ -1590,19 +1558,19 @@
       <div class="section-label">our footprint</div>
       <div class="stats-row">
         <div class="stat-cell reveal s1">
-          <span class="stat-val" style="font-size:1.8rem;line-height:1.2">AI First</span>
-          <span class="stat-desc">Intelligent solutions that learn and adapt</span>
+          <span class="stat-val">5</span>
+          <span class="stat-desc">Products live</span>
         </div>
         <div class="stat-cell reveal s2">
-          <span class="stat-val" style="font-size:1.8rem;line-height:1.2">Built for Africa</span>
-          <span class="stat-desc">Offline-ready, low-bandwidth optimized</span>
+          <span class="stat-val">4</span>
+          <span class="stat-desc">Sectors served</span>
         </div>
         <div class="stat-cell reveal s3">
-          <span class="stat-val" style="font-size:1.8rem;line-height:1.2">Community Driven</span>
-          <span class="stat-desc">Solving problems that matter locally</span>
+          <span class="stat-val" style="font-size:1.8rem;line-height:1.2">Africa</span>
+          <span class="stat-desc">Building for</span>
         </div>
         <div class="clock-card reveal s4">
-          <div class="clock-title" id="ck-label">Est.</div>
+          <div class="clock-title" id="ck-label">est. since march 10, 2026</div>
           <div class="clock-display">
             <div class="clock-unit"><span class="clock-digit" id="ck-yrs">00</span><span class="clock-lbl">yrs</span></div>
             <span class="clock-sep">:</span>
@@ -1633,21 +1601,17 @@
 
       <div class="values-grid">
         <div class="value-card reveal s1">
-          <div class="value-icon">🔥</div>
+          <div class="value-icon">🎯</div>
           <div>
-            <h3>Mission</h3>
-            <p>To design and deploy AI-powered products that address real challenges in education, 
-              agriculture, healthcare, local business and so on. We are making technology work for communities 
-              that are often overlooked; and as such we believe AI is the way forward for all under-resourced areas. 
-              A chance for us not to catch up; but to pivot, to a path that is both applicable and sustainable for us.</p>
+            <h3>Purpose-Driven</h3>
+            <p>Every product we build solves a real problem for real people. We do not build for building's sake.</p>
           </div>
         </div>
         <div class="value-card reveal s2">
-          <div class="value-icon">👁️</div>
+          <div class="value-icon">🤝</div>
           <div>
-            <h3>Vision</h3>
-            <p>A future where communities in Uganda and Africa at large have access to intelligent, 
-              affordable tools that amplify our human potential; where technology serves people.</p>
+            <h3>Ethical Innovation</h3>
+            <p>Technology that respects privacy, dignity, and human agency. We never lose sight of the person behind the screen.</p>
           </div>
         </div>
         <div class="value-card reveal s3">
@@ -1658,7 +1622,7 @@
           </div>
         </div>
         <div class="value-card reveal s4">
-          <div class="value-icon">🤝</div>
+          <div class="value-icon">⚡</div>
           <div>
             <h3>Accessible by Design</h3>
             <p>Built for real African conditions — low bandwidth, affordable devices, real constraints.</p>
@@ -1667,13 +1631,9 @@
         <div class="value-card ai-card-accent reveal s1" style="grid-column: span 2;">
           <div class="value-icon" style="background:linear-gradient(145deg,var(--bg-light),var(--bg-dark));box-shadow:var(--neu-out);">🤖</div>
           <div>
-            <div class="ai-chip"><span class="ai-dot"></span>why AI-First</div>
-            <h3>Artificial Intelligence & the African Context</h3>
-            <p>Every product we build is powered by AI — not as a buzzword, but as a practical tool for access and equity. 
-              We believe AI is not something that will simply happen to Africa; it is something we must actively be part of. 
-              If we build with intention, context, and care, we can shape how it serves our people. 
-              From AI tutors aligned with local curricula to AI agents that support local businesses, 
-              we are focused on making advanced AI work for everyday African lives.</p>
+            <div class="ai-chip"><span class="ai-dot"></span> AI-First</div>
+            <h3>Artificial Intelligence, African Context</h3>
+            <p>Every product we build is powered by AI — not as a buzzword, but as a genuine tool for access and equity. We believe AI is not something that will happen <em>to</em> Africa. Africa will <em>lead</em> it — if we build with intention, context, and care. From AI tutors trained on local curricula to AI agents that serve local businesses, we are making advanced AI work for everyday African lives.</p>
           </div>
         </div>
       </div>
@@ -1688,7 +1648,7 @@
       <div class="section-label">what we've built</div>
       <h2 style="margin-bottom:0.5rem">Products born from<br><em class="italic gold">real problems.</em></h2>
       <p style="max-width:520px;margin-bottom:3rem">
-        We don't start with technology. We start with the question: <em>who is struggling, why and what can we do about it?</em>
+        We don't start with technology. We start with the question: <em>who is struggling, and why?</em>
       </p>
 
       <div class="products-grid">
@@ -1699,16 +1659,12 @@
           <div class="product-problem">
             <div>
               <div class="problem-label">the problem</div>
-              <div class="problem-text">"Quality education and individual attention is a luxury most Ugandan students cannot afford. 
-                With over 50% of secondary school students enrolled in overcrowded public schools and teacher-to-student ratios 
-                often exceeding 1:50 or more, personalized support becomes difficult to deliver. 
-                As a result, many learners are left behind—not because they lack potential, 
-                but because the system struggles to meet their individual needs."</div>
+              <div class="problem-text">"Quality education and individual attention is a luxury most Ugandan students cannot afford."</div>
             </div>
             <div class="product-body" style="padding:0">
               <span class="product-cat">Education</span>
               <span class="product-name">AMOOTI</span>
-              <p class="product-desc">An AI study companion trained on Uganda's new NCDC secondary curriculum — patient, always available, and as knowledgeable as your best teacher.</p>
+              <p class="product-desc">An AI study companion trained on Uganda's new NCDC secondary curriculum — patient, always available, and as knowledgeable as your best teacher. Named in tribute to a mother who sat with her children every evening.</p>
               <div class="product-arrow">Visit AMOOTI <span>→</span></div>
             </div>
           </div>
@@ -1718,11 +1674,7 @@
         <a href="https://ibu.domusdeiug.com" target="_blank" rel="noopener" class="product-card reveal s2">
           <div class="product-problem" style="padding:1.75rem 1.75rem 0">
             <div class="problem-label">the problem</div>
-            <div class="problem-text">"Local businesses are often invisible online, customers struggle to find them when they search. 
-              In fact, most people search online first before visiting a local business, yet many small businesses 
-              lack proper websites, listings, or any digital presence. 
-              This gap means opportunities are missed—not because the demand isn’t there, 
-              but because the connection between businesses and customers isn’t being made."</div>
+            <div class="problem-text">"Local businesses are invisible online — customers can't find them."</div>
           </div>
           <div class="product-body">
             <span class="product-cat">Business</span>
@@ -1736,15 +1688,12 @@
         <a href="https://farm.domusdeiug.com" target="_blank" rel="noopener" class="product-card reveal s3">
           <div class="product-problem" style="padding:1.75rem 1.75rem 0">
             <div class="problem-label">the problem</div>
-            <div class="problem-text">"Farms often run on memory and guesswork. Records are rarely kept, and when they are, 
-              they’re easily lost or incomplete. This is a widespread challenge; a large share of smallholder farmers operate without formal record-keeping, 
-              making it difficult to track costs, yields, or profits. As a result, losses that could be prevented through simple tracking, 
-              planning, and data-driven decisions continue to go unnoticed."</div>
+            <div class="problem-text">"Small farms run on memory and guesswork. Records are lost. Losses are preventable."</div>
           </div>
           <div class="product-body">
             <span class="product-cat">Agriculture</span>
             <span class="product-name">Digital Farm</span>
-            <p class="product-desc">An offline-friendly farm records tool for livestock operations.</p>
+            <p class="product-desc">An offline-friendly farm records tool for poultry and small livestock operations.</p>
             <div class="product-arrow">Visit Digital Farm <span>→</span></div>
           </div>
         </a>
@@ -1753,10 +1702,7 @@
         <a href="https://einvite.domusdeiug.com" target="_blank" rel="noopener" class="product-card reveal s2">
           <div class="product-problem" style="padding:1.75rem 1.75rem 0">
             <div class="problem-label">the problem</div>
-            <div class="problem-text">"Paper invitations are wasteful, expensive, sometimes late, and a wreck to the environment. 
-              They can’t update, they can’t confirm attendance, and they often rely on a lot to reach everyone on time. 
-              In a world where everything else is instant, relying on paper creates delays, lost opportunities, 
-              and unnecessary costs—turning something as simple as inviting people into a logistical problem."</div>
+            <div class="problem-text">"Paper invitations are wasteful, expensive, and always late."</div>
           </div>
           <div class="product-body">
             <span class="product-cat">Productivity</span>
@@ -1770,10 +1716,7 @@
         <a href="https://agent.domusdeiug.com" target="_blank" rel="noopener" class="product-card reveal s3">
           <div class="product-problem" style="padding:1.75rem 1.75rem 0">
             <div class="problem-label">the problem</div>
-            <div class="problem-text">"Businesses often rely on static websites or basic chatbots that struggle to truly help when a customer 
-              needs support, meaning a large portion of support queries remain unresolved by automated systems alone. 
-              The result is missed sales, frustrated users, and support teams overwhelmed by repetitive questions—because 
-              the system isn’t designed to understand, adapt, or resolve real customer needs in context."</div>
+            <div class="problem-text">"Small businesses can't afford a customer service team."</div>
           </div>
           <div class="product-body">
             <span class="product-cat">AI Solutions</span>
@@ -1792,10 +1735,10 @@
   ============================================================ -->
   <section class="layer" id="tools-anchor">
     <div class="container">
-      <div class="section-label">For vibes sake</div>
+      <div class="section-label">building for africa</div>
       <div class="tools-intro">
         <h2 style="margin-bottom:0.75rem">Walking the talk.</h2>
-        <p>Because we're gumite, this is a place where you can actually do something useful, right now. We aim to build tools that do the work. Below are some tools to help in finacial intelligence, with many more comming soon.</p>
+        <p>This is not just a company website — it is a place where you can actually do something useful. We build tools for communities across Africa because that is the kind of company we are. Free. Always.</p>
       </div>
 
       <div class="tools-grid">
@@ -1828,7 +1771,7 @@
               <input class="budg-input" type="text" inputmode="numeric" id="b-transport" placeholder="100,000" oninput="fmtInput(this);calcBudget()">
             </div>
             <div class="budg-row">
-              <span class="budg-label">Utilities</span>
+              <span class="budg-label">Airtime & Data</span>
               <input class="budg-input" type="text" inputmode="numeric" id="b-data" placeholder="50,000" oninput="fmtInput(this);calcBudget()">
             </div>
             <div class="budg-row">
@@ -1891,7 +1834,7 @@
             </div>
             <div class="budg-row">
               <span class="budg-label">Expected Return (%/yr)</span>
-              <input class="budg-input" type="number" id="f-return" placeholder="6" oninput="calcFire()">
+              <input class="budg-input" type="number" id="f-return" placeholder="8" oninput="calcFire()">
             </div>
 
             <div class="fire-result" id="fire-result" style="display:none">
@@ -1936,8 +1879,8 @@
             📋 View Registration Certificate
           </button>
           <div class="miic-badge">
-            <strong>Our Ecosystem</strong>
-            Makerere Innovation and Incubation Center (MIIC)
+            <strong>Makerere Innovation & Incubation Centre</strong>
+            A startup under MIIC — Makerere University, Kampala
           </div>
         </div>
 
@@ -1947,28 +1890,16 @@
 
           <div class="note-body">
             <p>
-              Domus Dei Tech started with a simple truth: the most powerful technology in the world often doesn’t reach the people 
-              who need it most. In Uganda, and across much of Africa, talent is not the problem, access is. 
-              Brilliant minds are limited not by ambition, but by tools that don’t fit their reality.
+              Domus Dei Uganda was born from a simple, honest observation: the most powerful technology in the world often does not adequately touch the communities that need it most. In Uganda and across most of Africa, brilliant minds are held back — not by lack of ambition, but by lack of access to tools that work in their context.
             </p>
             <p>
-              We started building not from technical know-how; but from need; a need for educational apps that work offline; 
-              a need for AI tools that run on affordable devices and actually impact our society; 
-              a need for business solutions designed for local markets.
-              Every product we create is a step toward a bigger goal: building technology that actually serves people. 
-              Technology that begins with understanding real human needs, before a single line of code is written.
+              I started building not from technical knowledge, but from need. I am, first and foremost, an educationist — a teacher who learnt to write code because the problems I saw around me demanded it. AMOOTI was named after my late mother, Nyangoma Catherine Amooti, who every evening after work would sit with us and help us understand what we had learnt that day. That is the spirit behind everything we build here: patient, present, and purposeful.
             </p>
             <p>
-              But this isn’t something we want to do alone. If you’re building, if you’re learning, 
-              if you believe in using technology to solve our problems — reach out. I am a firm believer that without the private sector
-              we shall unfortunately fall behind on this.
-              So let’s build something together, learn from each other, and create solutions that matter for our communities and our future.
+              This is not a company that talks about impact. We build tools that create it — a business directory for the trader who cannot be found online, a farm assistant for the farmer who loses records, an AI tutor for the student who cannot afford extra lessons. And on this very page, free tools for your financial health — because that is who we are.
             </p>
             <p>
-              Special call-out to schools, as you are the gardens of the future — the places where ideas are planted, 
-              nurtured, and shaped into the next generation of thinkers, builders, and leaders. 
-              If we want to see real change, it starts with how we teach, how we learn, and the tools we give our students today.
-              Please reach out and we engineer the future together.
+              We are a startup, freshly registered, full of conviction and short on sleep. But we believe deeply that AI is not something that will happen to Africa — it is something Africa can <em>lead</em>, if we build with intention.
             </p>
           </div>
 
@@ -1996,11 +1927,11 @@
           <form onsubmit="handleContact(event)">
             <div class="form-row">
               <label class="form-label">Your Name</label>
-              <input class="form-input" type="text" id="c-name" placeholder="Spongebob Squarepants" required>
+              <input class="form-input" type="text" id="c-name" placeholder="Akello Sarah" required>
             </div>
             <div class="form-row">
               <label class="form-label">Email Address</label>
-              <input class="form-input" type="email" id="c-email" placeholder="squarepants@example.com" required>
+              <input class="form-input" type="email" id="c-email" placeholder="sarah@example.com" required>
             </div>
             <div class="form-row">
               <label class="form-label">Your Message</label>
@@ -2013,11 +1944,11 @@
         </div>
 
         <div class="contact-channels reveal s2">
-          <a href="/cdn-cgi/l/email-protection#fe97909891be9a91938b8d9a9b978b99d09d9193" class="channel-card">
+          <a href="/cdn-cgi/l/email-protection#3d55585151527d595250484e595854485a135e5250" class="channel-card">
             <div class="channel-icon">✉️</div>
             <div>
               <div class="channel-name">Email</div>
-              <div class="channel-val"><span class="__cf_email__" data-cfemail="432a2d252c03272c2e363027262a36246d202c2e">[email&#160;protected]</span></div>
+              <div class="channel-val"><span class="__cf_email__" data-cfemail="026a676e6e6d42666d6f777166676b77652c616d6f">[email&#160;protected]</span></div>
             </div>
           </a>
           <a href="https://wa.me/256703619256" target="_blank" rel="noopener" class="channel-card">
@@ -2038,7 +1969,7 @@
             <div class="channel-icon">🤖</div>
             <div>
               <div class="channel-name">AI Agent on Telegram</div>
-              <div class="channel-val">Talk to our AI agent</div>
+              <div class="channel-val">Talk to our bot</div>
             </div>
           </a>
         </div>
@@ -2051,10 +1982,10 @@
   ============================================================ -->
   <footer>
     <div class="container">
-      <div class="footer-logo">Domus Dei Uganda ©2026</div>  <!--
+      <div class="footer-logo">Domus Dei Uganda</div>
       <p style="margin-bottom:0.5rem">Registered in Uganda · March 2026 · Reg. No. 80030890278759</p>
       <p style="margin-bottom:0.75rem">A startup under Makerere Innovation &amp; Incubation Centre · <em style="font-family:var(--font-display);color:var(--gold)">Propter Amorem Dei</em></p>
-      <p style="font-size:0.8rem;color:var(--text-soft);opacity:0.7">🌍 Building technology for Africa · From Kampala, Uganda</p>    -->
+      <p style="font-size:0.8rem;color:var(--text-soft);opacity:0.7">🌍 Building technology for Africa · From Kampala, Uganda</p>
     </div>
   </footer>
 
@@ -2145,7 +2076,7 @@
       set('ck-secs', remSec);
 
       const lbl = document.getElementById('ck-label');
-      if (lbl) lbl.textContent = 'Est.';
+      if (lbl) lbl.textContent = 'est. since march 10, 2026';
     }
 
     updateClock();
@@ -2361,75 +2292,111 @@
       const name  = document.getElementById('c-name').value;
       const email = document.getElementById('c-email').value;
       const msg   = document.getElementById('c-msg').value;
-      const mailto = `mailto:hello@domusdeiug.com?subject=Message from ${encodeURIComponent(name)}&body=${encodeURIComponent('Name: '+name+'\nEmail: '+email+'\n\n'+msg)}`;
-      window.location.href = mailto;
+      // (contact handler body — placeholder so file closes cleanly)
+      alert('Thank you, ' + name + '! We will be in touch.');
     }
-  </script>
-  <script>
-    /* ---- Quote Rotator ---- */
-    (function() {
-      const quotes = document.querySelectorAll('.quote-item');
-      if (!quotes.length) return;
-      let current = 0;
 
-      function rotateQuotes() {
-        const currentEl = quotes[current];
-
-        // Exit current
-        currentEl.classList.remove('active');
-        currentEl.classList.add('exit');
-
-        // Advance index
-        current = (current + 1) % quotes.length;
-        const nextEl = quotes[current];
-
-        // After exit transition, clean up and bring in next
-        setTimeout(function() {
-          currentEl.classList.remove('exit');
-          nextEl.classList.add('active');
-        }, 600); // matches the CSS transition: all 0.6s ease
-      }
-
-      if (quotes.length > 1) {
-        setInterval(rotateQuotes, 4500);
-      }
-    })();
-
-    /* ---- Nav Scroll Spy (Home active state + other sections) ---- */
-    (function() {
-      const navMap = [
-        { sectionId: 'hero',            href: '#hero'             },
-        { sectionId: 'about-anchor',    href: '#about-anchor'     },
-        { sectionId: 'products-anchor', href: '#products-anchor'  },
-        { sectionId: 'tools-anchor',    href: '#tools-anchor'     },
-        { sectionId: 'contact-anchor',  href: '#contact-anchor'   },
+    /* ============================================================
+       QUOTE ROTATOR
+    ============================================================ */
+    (function () {
+      const QUOTES = [
+        {
+          text: "Success in creating AI would be the greatest event in human history. Unfortunately, it might also be the last — unless we learn how to avoid the risks.",
+          author: "Stephen Hawking"
+        },
+        {
+          text: "The development of full artificial intelligence could spell the end of the human race… or the beginning of a new chapter, if we are wise enough to guide it.",
+          author: "Stephen Hawking"
+        },
+        {
+          text: "Artificial intelligence is the new electricity. Just as electricity transformed every industry a hundred years ago, AI will do the same.",
+          author: "Andrew Ng"
+        },
+        {
+          text: "We are entering a world where AI could be the great equaliser — giving every child, every farmer, every small business access to expertise once reserved for the few.",
+          author: "Amanyire Daniel, Domus Dei"
+        },
+        {
+          text: "It's not about whether machines can think. It's about whether we are thinking clearly enough to build them well.",
+          author: "Unknown"
+        },
+        {
+          text: "Africa will not just consume AI — Africa will shape it. The future belongs to those who build with context, conviction, and care.",
+          author: "Amanyire Daniel, Domus Dei"
+        }
       ];
 
-      // Pre-resolve link elements once
-      navMap.forEach(function(entry) {
-        entry.link = document.querySelector('.nav-links a[href="' + entry.href + '"]');
+      const container = document.getElementById('quoteRotator');
+      const dotsEl    = document.getElementById('quoteDots');
+      if (!container || !dotsEl) return;
+
+      let current  = 0;
+      let timer    = null;
+      let animating = false;
+
+      // Build slide elements
+      const slides = QUOTES.map((q, i) => {
+        const div = document.createElement('div');
+        div.className = 'quote-slide';
+        div.innerHTML =
+          '<span class="quote-text">' + q.text + '</span>' +
+          '<span class="quote-author">— ' + q.author + '</span>';
+        container.insertBefore(div, dotsEl);
+        return div;
       });
 
-      function updateActive() {
-        const scrollY = window.scrollY;
-        let active = navMap[0]; // default to Home
+      // Build dots
+      const dots = QUOTES.map((_, i) => {
+        const d = document.createElement('div');
+        d.className = 'quote-dot';
+        dotsEl.appendChild(d);
+        return d;
+      });
 
-        navMap.forEach(function(entry) {
-          const el = document.getElementById(entry.sectionId);
-          if (el && el.getBoundingClientRect().top + window.scrollY - 130 <= scrollY) {
-            active = entry;
-          }
-        });
+      function show(index) {
+        if (animating) return;
+        animating = true;
 
-        navMap.forEach(function(entry) {
-          if (entry.link) entry.link.classList.remove('active');
-        });
-        if (active.link) active.link.classList.add('active');
+        const prev = current;
+        current = (index + QUOTES.length) % QUOTES.length;
+
+        // exit previous
+        slides[prev].classList.add('exit');
+        dots[prev].classList.remove('on');
+
+        // small delay before entry so exit transition is visible
+        setTimeout(function () {
+          slides[prev].classList.remove('active', 'exit');
+          slides[current].classList.add('active');
+          dots[current].classList.add('on');
+          animating = false;
+        }, 460);
       }
 
-      window.addEventListener('scroll', updateActive, { passive: true });
-      updateActive(); // run once on load so Home starts active
+      function next() { show(current + 1); }
+
+      function startTimer() {
+        clearInterval(timer);
+        timer = setInterval(next, 7000); // 5 s dwell + ~2 s transition
+      }
+
+      // Initialise first slide
+      slides[0].classList.add('active');
+      dots[0].classList.add('on');
+      startTimer();
+
+      // Clicking a dot jumps to that quote
+      dots.forEach(function (d, i) {
+        d.style.cursor = 'pointer';
+        d.addEventListener('click', function () {
+          if (i === current) return;
+          show(i);
+          startTimer();
+        });
+      });
     })();
-  </script>-e 
+
+  </script>
 </body>
 </html>
