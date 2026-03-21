@@ -240,6 +240,13 @@
       box-shadow: var(--neu-out-sm);
     }
 
+    .nav-links a.active {
+      color: var(--gold);
+      background: var(--bg);
+      box-shadow: var(--neu-in-sm);
+      font-weight: 500;
+    }
+
     /* Day/Night toggle */
     .theme-toggle {
       width: 56px; height: 28px;
@@ -1459,8 +1466,11 @@
         <span class="modal-title">Certificate of Registration — Domus Dei Uganda</span>
         <button class="modal-close" onclick="closeCert()">✕</button>
       </div>
-      <div class="modal-body">
-        <iframe src="certificate.pdf#view=FitH" title="Business Registration Certificate"></iframe>
+      <div class="modal-body" style="overflow:auto;display:flex;align-items:center;justify-content:center;padding:1rem;background:var(--bg-dark)">
+        <img src="certificate.png" alt="Certificate of Registration — Domus Dei Uganda"
+             style="max-width:100%;max-height:100%;object-fit:contain;pointer-events:none;user-select:none;-webkit-user-select:none;display:block;border-radius:8px"
+             oncontextmenu="return false"
+             draggable="false">
       </div>
     </div>
   </div>
@@ -1588,7 +1598,7 @@
         </div>
         <div class="stat-cell reveal s3">
           <span class="stat-val" style="font-size:1.8rem;line-height:1.2">Community-Driven</span>
-          <span class="stat-desc">Solving problems that matter locallyr</span>
+          <span class="stat-desc">Solving problems that matter locally</span>
         </div>
         <div class="clock-card reveal s4">
           <div class="clock-title" id="ck-label">Est.</div>
@@ -2002,11 +2012,11 @@
         </div>
 
         <div class="contact-channels reveal s2">
-          <a href="mailto:info@domusdeiug.com" class="channel-card">
+          <a href="/cdn-cgi/l/email-protection#fe97909891be9a91938b8d9a9b978b99d09d9193" class="channel-card">
             <div class="channel-icon">✉️</div>
             <div>
               <div class="channel-name">Email</div>
-              <div class="channel-val">info@domusdeiug.com</div>
+              <div class="channel-val"><span class="__cf_email__" data-cfemail="432a2d252c03272c2e363027262a36246d202c2e">[email&#160;protected]</span></div>
             </div>
           </a>
           <a href="https://wa.me/256703619256" target="_blank" rel="noopener" class="channel-card">
@@ -2050,7 +2060,7 @@
   <!-- ============================================================
        JAVASCRIPT
   ============================================================ -->
-  <script>
+  <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
 /* ---- Theme ---- */
     function toggleTheme() {
       document.body.classList.toggle('night');
@@ -2355,31 +2365,70 @@
     }
   </script>
   <script>
-    const quotes = document.querySelectorAll('.quote-item');
-    let current = 0;
-  
-    function rotateQuotes() {
-      const currentEl = quotes[current];
-  
-      // start exit animation
-      currentEl.classList.remove('active');
-      currentEl.classList.add('exit');
-  
-      // move to next
-      current = (current + 1) % quotes.length;
-      const nextEl = quotes[current];
-  
-      // prepare next
-      setTimeout(() => {
-        currentEl.classList.remove('exit');
-  
-        nextEl.classList.add('active');
-      }, 600); // matches CSS transition
-    }
-  
-    // rotate every 5 seconds
-    setInterval(rotateQuotes, 5000);
-  </script>
+    /* ---- Quote Rotator ---- */
+    (function() {
+      const quotes = document.querySelectorAll('.quote-item');
+      if (!quotes.length) return;
+      let current = 0;
 
+      function rotateQuotes() {
+        const currentEl = quotes[current];
+
+        // Exit current
+        currentEl.classList.remove('active');
+        currentEl.classList.add('exit');
+
+        // Advance index
+        current = (current + 1) % quotes.length;
+        const nextEl = quotes[current];
+
+        // After exit transition, clean up and bring in next
+        setTimeout(function() {
+          currentEl.classList.remove('exit');
+          nextEl.classList.add('active');
+        }, 600); // matches the CSS transition: all 0.6s ease
+      }
+
+      if (quotes.length > 1) {
+        setInterval(rotateQuotes, 4500);
+      }
+    })();
+
+    /* ---- Nav Scroll Spy (Home active state + other sections) ---- */
+    (function() {
+      const navMap = [
+        { sectionId: 'hero',            href: '#hero'             },
+        { sectionId: 'about-anchor',    href: '#about-anchor'     },
+        { sectionId: 'products-anchor', href: '#products-anchor'  },
+        { sectionId: 'tools-anchor',    href: '#tools-anchor'     },
+        { sectionId: 'contact-anchor',  href: '#contact-anchor'   },
+      ];
+
+      // Pre-resolve link elements once
+      navMap.forEach(function(entry) {
+        entry.link = document.querySelector('.nav-links a[href="' + entry.href + '"]');
+      });
+
+      function updateActive() {
+        const scrollY = window.scrollY;
+        let active = navMap[0]; // default to Home
+
+        navMap.forEach(function(entry) {
+          const el = document.getElementById(entry.sectionId);
+          if (el && el.getBoundingClientRect().top + window.scrollY - 130 <= scrollY) {
+            active = entry;
+          }
+        });
+
+        navMap.forEach(function(entry) {
+          if (entry.link) entry.link.classList.remove('active');
+        });
+        if (active.link) active.link.classList.add('active');
+      }
+
+      window.addEventListener('scroll', updateActive, { passive: true });
+      updateActive(); // run once on load so Home starts active
+    })();
+  </script>-e 
 </body>
 </html>
