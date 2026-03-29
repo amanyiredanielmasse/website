@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+
+# Block access to any future admin or private paths
+# Disallow: /admin/
+
+Sitemap: https://domusdeiug.com/sitemap.xml
