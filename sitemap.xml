@@ -10,7 +10,6 @@
   </url>
 
   <!-- Products — add individual URLs here as you launch separate pages -->
-  <!-- 
   <url>
     <loc>https://amooti.domusdeiug.com/</loc>
     <lastmod>2026-03-23</lastmod>
@@ -41,6 +40,5 @@
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
-  -->
 
 </urlset>
