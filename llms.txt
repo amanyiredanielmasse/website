@@ -49,7 +49,8 @@ Domus Dei Uganda has launched five intelligent applications, each targeting a sp
 - **Products overview**: [https://domusdeiug.com/#products-anchor](https://domusdeiug.com/#products-anchor)
 - **About / story**: [https://domusdeiug.com/#about-anchor](https://domusdeiug.com/#about-anchor)
 - **Team**: [https://domusdeiug.com/#team-anchor](https://domusdeiug.com/#team-anchor)
-
+- Email: info@domusdeiug.com
+- contact: +256784786467 whatsapp
 ## Optional
 
 - [Amooti AI Assistant](https://amooti.domusdeiug.com) — Flagship conversational AI product
