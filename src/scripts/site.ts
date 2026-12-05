@@ -50,6 +50,7 @@ function clock() {
   const now = new Date();
   let y = now.getFullYear() - ORIGIN.getFullYear();
   let m = now.getMonth() - ORIGIN.getMonth();
+  if (now.getDate() < ORIGIN.getDate()) m--;
   if (m < 0) { y--; m += 12; }
   const shifted = new Date(ORIGIN.getFullYear() + y, ORIGIN.getMonth() + m, ORIGIN.getDate());
   const d = Math.max(0, Math.floor((now.getTime() - shifted.getTime()) / 86400000));

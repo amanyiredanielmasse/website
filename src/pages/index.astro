@@ -10,6 +10,7 @@ const fmt = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 
 // Initial clock values (the script keeps them current in the browser).
 const O = new Date(2026, 2, 10), n = new Date();
 let y = n.getFullYear() - O.getFullYear(), m = n.getMonth() - O.getMonth();
+if (n.getDate() < O.getDate()) m--;
 if (m < 0) { y--; m += 12; }
 const d = Math.max(0, Math.floor((n.getTime() - new Date(O.getFullYear() + y, O.getMonth() + m, O.getDate()).getTime()) / 86400000));
 const p2 = (v: number) => String(Math.max(0, v)).padStart(2, '0');
