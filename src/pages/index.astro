@@ -1,0 +1,152 @@
+---
+import Base from '../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+import { icons } from '../data/icons';
+
+const posts = (await getCollection('scriptorium', (p) => !p.data.draft))
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf()).slice(0, 3);
+const fmt = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+
+// Initial clock values (the script keeps them current in the browser).
+const O = new Date(2026, 2, 10), n = new Date();
+let y = n.getFullYear() - O.getFullYear(), m = n.getMonth() - O.getMonth();
+if (m < 0) { y--; m += 12; }
+const d = Math.max(0, Math.floor((n.getTime() - new Date(O.getFullYear() + y, O.getMonth() + m, O.getDate()).getTime()) / 86400000));
+const p2 = (v: number) => String(Math.max(0, v)).padStart(2, '0');
+
+const threads = [
+  { k: 'AI', href: '/foundry', title: 'AI', short: 'The software I build.',
+    body: 'Products and research that put artificial intelligence to work for ordinary people: an AI mentor for students, tools for farmers and small businesses, and models that speak Ugandan languages.', more: 'See the Foundry →' },
+  { k: 'Faith', href: '/scriptorium', title: 'Faith', short: 'Why I build.',
+    body: 'I believe in God, and I believe the work of my hands is a way of serving Him. Faith is not a section of my life. It is the reason the rest of it exists.', more: 'Read the Scriptorium →' },
+  { k: 'Innovation', href: '/foundry', title: 'Innovation', short: 'How I try to make things better.',
+    body: 'Most of my research is for one purpose: finding better ways of doing things. I try ideas, I test them honestly, and I keep what works for people.', more: 'See what is in progress →' },
+];
+---
+<Base title="Amanyire Daniel · Engineering the future | Domus Dei Uganda" description="Builder, educator and thinker from Uganda. AI, faith and innovation: technology that serves people, made under Domus Dei Uganda." path="/">
+
+  <section id="hero" class="scene">
+    <div class="hero-bg-circle c1"></div><div class="hero-bg-circle c2"></div>
+    <div class="container">
+      <div class="hero-grid calling">
+        <div class="calling-card reveal">
+          <div class="who">
+            <img src="/logo.png" alt="Domus Dei Uganda logo" width="64" height="64" />
+            <span><b>Amanyire Daniel</b>Builder · Educator · Thinker</span>
+          </div>
+          <div class="hero-eyebrow"><span class="pulse"></span> Domus Dei Uganda</div>
+          <h1 class="hero-title">Engineering<br>the <em>future.</em></h1>
+          <p class="hero-sub">Formed in philosophy and faith, building AI for the people the future usually forgets. Technology that serves people, made from Uganda, for the love of God.</p>
+          <div class="hero-cta-group">
+            <a href="/foundry" class="btn btn-outline-gold">See what I'm building</a>
+            <a href="/path" class="btn btn-soft">Walk the path</a>
+          </div>
+          <div class="hero-africa-badge">🌍 Building from Uganda</div>
+        </div>
+
+        <div class="hero-right-col reveal s2">
+          {threads.map((t) => (
+            <a class="theme-card" href={t.href}>
+              <span class="theme-ico"><svg viewBox="0 0 24 24" aria-hidden="true" set:html={icons[t.k]} /></span>
+              <span><span class="hc-cat">{t.title}</span><span class="hc-title">{t.short}</span></span>
+            </a>
+          ))}
+          <div class="quote-rotator" id="quoteRotator">
+            <div class="quote-viewport" id="quoteViewport"></div>
+            <div class="quote-dots" id="quoteDots"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="layer" id="threads">
+    <div class="container">
+      <div class="section-label">three threads</div>
+      <h2 style="margin-bottom:.5rem">One life,<br><em class="italic gold">three threads.</em></h2>
+      <p style="max-width:560px">I am a solo builder, so there is no team to hide behind. What I make comes from what I believe, and what I believe shapes how I think.</p>
+      <div class="threads">
+        {threads.map((t, i) => (
+          <div class={`thread reveal s${i + 1}`}>
+            <span class="theme-ico"><svg viewBox="0 0 24 24" aria-hidden="true" set:html={icons[t.k]} /></span>
+            <h3>{t.title}</h3>
+            <p>{t.body}</p>
+            <a class="more" href={t.href}>{t.more}</a>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="layer" id="why">
+    <div class="container">
+      <div class="section-label">why I do what I do</div>
+      <h2 style="margin-bottom:.5rem">Built on conviction,<br><em class="italic gold">not just code.</em></h2>
+      <p style="max-width:540px;margin-bottom:3rem">Technology is not the goal. People are. Every line I write begins with a human question.</p>
+      <div class="values-grid">
+        <div class="value-card reveal s1">
+          <div class="value-icon">🔥</div>
+          <div><h3>Mission</h3>
+            <p>To design and deploy AI-powered products that address real challenges in education, agriculture, healthcare and local business, and to make technology work for communities that are often overlooked. I believe AI is the way forward for under-resourced places: not a chance to catch up, but a chance to pivot onto a path that is both applicable and sustainable for us.</p></div>
+        </div>
+        <div class="value-card reveal s2">
+          <div class="value-icon">👁️</div>
+          <div><h3>Vision</h3>
+            <p>A future where communities in Uganda and across Africa have access to intelligent, affordable tools that amplify human potential; where technology serves people.</p></div>
+        </div>
+        <div class="value-card reveal s3">
+          <div class="value-icon">🌍</div>
+          <div><h3>Community first</h3>
+            <p>Success is measured by impact, not metrics. If what I build does not make life better, I have failed.</p></div>
+        </div>
+        <div class="value-card reveal s4">
+          <div class="value-icon">🤝</div>
+          <div><h3>Accessible by design</h3>
+            <p>Built for real African conditions: low bandwidth, affordable devices, real constraints.</p></div>
+        </div>
+        <div class="value-card ai-card-accent reveal s1 ai-card-full">
+          <div class="value-icon" style="background:linear-gradient(145deg,var(--bg-light),var(--bg-dark));box-shadow:var(--neu-out);">🤖</div>
+          <div>
+            <div class="ai-chip"><span class="ai-dot"></span>why AI</div>
+            <h3>Artificial intelligence and the African context</h3>
+            <p>AI is not something that should simply happen to Africa; it is something we must actively be part of. If we build with intention, context and care, we can shape how it serves our people. From AI tutors aligned with local curricula to agents that support local businesses, I am focused on making advanced AI work for everyday African lives.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="time-strip reveal">
+        <span class="ts-label">Domus Dei, building since March 2026</span>
+        <span class="ts-units">
+          <span class="ts-unit"><span class="clock-digit" id="ck-yrs">{p2(y)}</span><span class="clock-lbl">yrs</span></span>
+          <span class="ts-unit"><span class="clock-digit" id="ck-mos">{p2(m)}</span><span class="clock-lbl">mo</span></span>
+          <span class="ts-unit"><span class="clock-digit" id="ck-days">{p2(d)}</span><span class="clock-lbl">days</span></span>
+        </span>
+        <span class="ts-motto">Propter Amorem Dei</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="layer" id="latest">
+    <div class="container">
+      <div class="section-label">from the scriptorium</div>
+      <h2 style="margin-bottom:.5rem">Thinking out loud.</h2>
+      <p style="max-width:560px">Essays, notes and the occasional story on faith, AI and how we make better things.</p>
+      {posts.length > 0 ? (
+        <div class="post-grid">
+          {posts.map((p) => (
+            <a class="post-card reveal" href={`/scriptorium/${p.id}`}>
+              <div class="meta"><span class="kind">{p.data.kind}</span><span>{fmt(p.data.date)}</span></div>
+              <h3>{p.data.title}</h3>
+              <p>{p.data.summary}</p>
+              <div class="tagline">{p.data.tags.map((t) => <span class="tag">{t}</span>)}</div>
+            </a>
+          ))}
+        </div>
+      ) : <div class="empty"><p>The first pieces are on their way.</p></div>}
+      <div style="margin-top:2.5rem;display:flex;gap:1rem;flex-wrap:wrap">
+        <a href="/scriptorium" class="btn btn-outline-gold">Enter the Scriptorium</a>
+        <a href="/contact" class="btn btn-soft">Say hello</a>
+      </div>
+    </div>
+  </section>
+</Base>

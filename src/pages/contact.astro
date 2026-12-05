@@ -1,0 +1,59 @@
+---
+import Base from '../layouts/Base.astro';
+import { icons } from '../data/icons';
+const channels = [
+  { icon: 'mail', name: 'Email', val: 'domusdeiug@gmail.com', href: 'mailto:domusdeiug@gmail.com' },
+  { icon: 'chat', name: 'WhatsApp', val: '+256 703 619 256', href: 'https://wa.me/256703619256' },
+  { icon: 'phone', name: 'Phone', val: '+256 784 786 467', href: 'tel:+256784786467' },
+  { icon: 'link', name: 'LinkedIn', val: 'Amanyire Daniel', href: 'https://linkedin.com/in/amanyire-daniel-38192a202/' },
+  { icon: 'hf', name: 'Hugging Face', val: 'Models and research', href: 'https://huggingface.co/amDANIEL2024' },
+  { icon: 'bot', name: 'Telegram', val: 'Talk to the UgAgent bot', href: 'https://t.me/ugagentBot' },
+];
+---
+<Base title="Contact · Amanyire Daniel" description="Get in touch with Amanyire Daniel: collaborations, projects, writing, or just a conversation. Email, WhatsApp, LinkedIn and more." path="/contact">
+  <section class="layer page-head">
+    <div class="container">
+      <div class="section-label">contact</div>
+      <h1>Let's build<br><em class="italic gold">something together.</em></h1>
+      <p class="lede">Have a problem worth solving, a project that fits, a question about something I wrote, or a conversation about faith and technology? I'd like to hear from you.</p>
+    </div>
+  </section>
+  <section class="layer page-body">
+    <div class="container">
+      <div class="contact-layout">
+        <div class="contact-form-wrap reveal">
+          <form id="contact-form">
+            <div class="form-row"><label class="form-label" for="c-name">Your name</label><input class="form-input" type="text" id="c-name" name="name" autocomplete="name" required /></div>
+            <div class="form-row"><label class="form-label" for="c-email">Email address</label><input class="form-input" type="email" id="c-email" name="email" autocomplete="email" required /></div>
+            <div class="form-row"><label class="form-label" for="c-msg">Your message</label><textarea class="form-textarea" id="c-msg" name="message" placeholder="Tell me what's on your mind…" required></textarea></div>
+            <button type="submit" class="btn btn-gold" style="width:100%;justify-content:center">Send message →</button>
+          </form>
+        </div>
+        <div class="contact-channels reveal s2">
+          {channels.map((c) => (
+            <a href={c.href} class="channel-card" target={c.href.startsWith('http') ? '_blank' : undefined} rel="noopener">
+              <div class="channel-icon"><svg viewBox="0 0 24 24" aria-hidden="true" set:html={icons[c.icon]} /></div>
+              <div><div class="channel-name">{c.name}</div><div class="channel-val">{c.val}</div></div>
+            </a>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<script>
+  const form = document.getElementById('contact-form') as HTMLFormElement;
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const btn = form.querySelector<HTMLButtonElement>('button[type=submit]')!;
+    const body = { name: (form.elements.namedItem('name') as HTMLInputElement).value, email: (form.elements.namedItem('email') as HTMLInputElement).value, message: (form.elements.namedItem('message') as HTMLTextAreaElement).value };
+    btn.disabled = true; btn.textContent = 'Sending…';
+    const reset = (ms: number) => setTimeout(() => { btn.disabled = false; btn.textContent = 'Send message →'; btn.style.background = ''; }, ms);
+    try {
+      const res = await fetch('https://formspree.io/f/mreyvlke', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(body) });
+      if (!res.ok) throw new Error('bad');
+      btn.textContent = '✓ Message sent!'; btn.style.background = 'linear-gradient(145deg,#22c55e,#16a34a)'; form.reset(); reset(4000);
+    } catch { btn.textContent = 'Failed. Try again'; btn.style.background = 'linear-gradient(145deg,#ef4444,#dc2626)'; reset(3000); }
+  });
+</script>

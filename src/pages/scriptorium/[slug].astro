@@ -1,0 +1,32 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection, render } from 'astro:content';
+export async function getStaticPaths() {
+  const posts = await getCollection('scriptorium', (p) => !p.data.draft);
+  return posts.map((p) => ({ params: { slug: p.id }, props: { post: p } }));
+}
+const { post } = Astro.props;
+const { Content, remainingTime } = await render(post);
+const fmt = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+const mins = Math.max(1, Math.round(remainingTime ?? 1));
+const ld = { '@context': 'https://schema.org', '@type': 'Article', headline: post.data.title, description: post.data.summary,
+  datePublished: post.data.date.toISOString(), author: { '@type': 'Person', name: 'Amanyire Daniel', url: 'https://domusdeiug.com/' },
+  mainEntityOfPage: `https://domusdeiug.com/scriptorium/${post.id}` };
+---
+<Base title={`${post.data.title} · The Scriptorium`} description={post.data.summary} path={`/scriptorium/${post.id}`} type="article">
+  <script type="application/ld+json" set:html={JSON.stringify(ld)} />
+  <section class="layer post-head">
+    <div class="container"><div class="inner">
+      <a class="back" href="/scriptorium">← The Scriptorium</a>
+      <div class="meta"><span class="kind">{post.data.kind}</span><span>{fmt(post.data.date)}</span><span>{mins} min read</span></div>
+      <h1>{post.data.title}</h1>
+      <div class="tagline">{post.data.tags.map((t) => <span class="tag">{t}</span>)}</div>
+    </div></div>
+  </section>
+  <section class="layer page-body" style="padding-top:3rem">
+    <div class="container"><article class="prose"><Content />
+      <hr />
+      <p style="font-size:.95rem;color:var(--text-soft)">Written by Amanyire Daniel. <a href="/contact">Write back</a>, I'd like to hear what you think.</p>
+    </article></div>
+  </section>
+</Base>

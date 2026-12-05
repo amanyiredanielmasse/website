@@ -1,0 +1,45 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+const posts = (await getCollection('scriptorium', (p) => !p.data.draft)).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+const fmt = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+const filters = ['AI', 'Faith', 'Innovation', 'Philosophy', 'Fiction', 'Life'].filter((t) => posts.some((p) => p.data.tags.includes(t as any)));
+---
+<Base title="The Scriptorium · Amanyire Daniel" description="Essays, notes and short stories by Amanyire Daniel on faith, AI, innovation and philosophy." path="/scriptorium">
+  <section class="layer page-head">
+    <div class="container">
+      <div class="section-label">the scriptorium</div>
+      <h1>A room for<br><em class="italic gold">writing things down.</em></h1>
+      <p class="lede">Essays on faith, notes on AI and innovation, and short stories. A scriptorium is where monks once copied and wrote by hand; this is mine. <a href="/rss.xml" style="color:var(--gold)">Subscribe by RSS.</a></p>
+    </div>
+  </section>
+
+  <section class="layer page-body">
+    <div class="container">
+      {posts.length > 0 ? (<>
+        <div class="chips" role="group" aria-label="Filter by thread">
+          <button class="chip" data-filter="all" aria-pressed="true">All</button>
+          {filters.map((t) => <button class="chip" data-filter={t} aria-pressed="false">{t}</button>)}
+        </div>
+        <div class="post-grid">
+          {posts.map((p) => (
+            <a class="post-card reveal" href={`/scriptorium/${p.id}`} data-tags={p.data.tags.join(',')}>
+              <div class="meta"><span class="kind">{p.data.kind}</span><span>{fmt(p.data.date)}</span></div>
+              <h3>{p.data.title}</h3>
+              <p>{p.data.summary}</p>
+              <div class="tagline">{p.data.tags.map((t) => <span class="tag">{t}</span>)}</div>
+            </a>
+          ))}
+        </div>
+      </>) : <div class="empty"><p>Nothing here yet. The first pieces are on their way.</p></div>}
+    </div>
+  </section>
+</Base>
+
+<script>
+  const cards = document.querySelectorAll<HTMLElement>('.post-card');
+  document.querySelectorAll<HTMLButtonElement>('.chip').forEach((c) => c.addEventListener('click', () => {
+    document.querySelectorAll('.chip').forEach((x) => x.setAttribute('aria-pressed', String(x === c)));
+    cards.forEach((card) => { card.hidden = c.dataset.filter !== 'all' && !(card.dataset.tags || '').split(',').includes(c.dataset.filter!); });
+  }));
+</script>
