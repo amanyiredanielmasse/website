@@ -12,7 +12,7 @@ const links = [
   { href: '/scriptorium', label: 'The Scriptorium' },
   { href: '/contact', label: 'Contact' },
 ];
-const here = Astro.url.pathname.replace(/\/$/, '') || '/';
+const here = Astro.url.pathname.replace(/\.html$/, '').replace(/\/index$/, '').replace(/\/$/, '') || '/';
 const isActive = (h: string) => (h === '/' ? here === '/' : here === h || here.startsWith(h + '/'));
 const ld = {
   '@context': 'https://schema.org',
@@ -88,7 +88,7 @@ const ld = {
   </nav>
   <div class="mobile-menu-backdrop" id="mobile-backdrop"></div>
   <div class="mobile-menu" id="mobile-menu">
-    {links.map((l) => <a href={l.href}>{l.label}</a>)}
+    {links.map((l) => <a href={l.href} class={isActive(l.href) ? 'active' : ''}>{l.label}</a>)}
   </div>
 
   <main><slot /></main>

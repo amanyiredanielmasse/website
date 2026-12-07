@@ -2,7 +2,12 @@
    Additions for the redesign. Built on the original neumorphic
    tokens in global.css (--bg, --gold, --neu-out, ...).
    ============================================================ */
-.nav-links a.active { color: var(--gold); }
+/* Nav buttons share the Foundry chip style: raised by default, pressed only on the current page */
+.nav-links { gap: .6rem; }
+.nav-links a { padding: .55rem 1.15rem; font-size: .82rem; color: var(--text-mid); background: var(--bg); box-shadow: var(--neu-out-sm); }
+.nav-links a:hover { color: var(--gold); }
+.nav-links a.active { color: var(--gold); box-shadow: var(--neu-in-sm); }
+.mobile-menu a.active { color: var(--gold); box-shadow: var(--neu-in-sm); }
 .logo-mark img { width: 36px; height: 36px; object-fit: contain; }
 footer { text-align: center; padding: 3rem 0 3.5rem; }
 footer .footer-line { font-family: var(--font-display); color: var(--gold); font-size: 1.15rem; margin-top: .5rem; }
