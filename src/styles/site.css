@@ -74,14 +74,23 @@ footer .footer-small a { color: inherit; text-decoration: underline; text-underl
 /* ---- The Path: one line, Education left, Experience right ---- */
 .path { margin-top: 1rem; }
 .path-heads, .stop { display:grid; grid-template-columns: 1fr 64px 1fr; }
-.path-heads { padding-bottom:.9rem; margin-bottom:.5rem; border-bottom:2px solid var(--gold); font-family: var(--font-display); font-size:1.5rem; color: var(--gold); }
+.path-heads { border-bottom:2px solid var(--gold); font-family: var(--font-display); font-size:1.5rem; color: var(--gold); }
+.path-heads span { padding-bottom:.9rem; }
 .path-heads span:first-child { text-align:left; }
 .path-heads span:last-child { grid-column:3; text-align:right; }
+.path-heads .sp { grid-column:2; grid-row:1; align-self:stretch; background: linear-gradient(var(--gold), var(--gold)) 50% 0 / 3px 100% no-repeat; }
+/* Open ends: an arrow up (still growing) and a fading line down (it began further back) */
+.cap { position:relative; }
+.cap-top { height:3.4rem; }
+.cap-top::before { content:''; position:absolute; left:50%; top:8px; bottom:0; width:3px; transform:translateX(-50%); background: var(--gold); }
+.cap-top::after { content:''; position:absolute; left:50%; top:2px; width:15px; height:15px; border-left:3px solid var(--gold); border-top:3px solid var(--gold); transform: translateX(-50%) rotate(45deg); border-radius:2px; }
+.cap-bottom { height:7rem; }
+.cap-bottom::before { content:''; position:absolute; left:50%; top:0; bottom:0; width:3px; transform:translateX(-50%);
+  background: repeating-linear-gradient(to bottom, var(--gold) 0 9px, transparent 9px 16px);
+  -webkit-mask-image: linear-gradient(to bottom, #000, transparent); mask-image: linear-gradient(to bottom, #000, transparent); }
 .stop { align-items:start; position:relative; }
 .stop .mid { grid-column:2; grid-row:1; align-self:stretch; position:relative; --y:0; --h:100%;
   background: linear-gradient(var(--gold), var(--gold)) 50% var(--y) / 3px var(--h) no-repeat; }
-.stop.first .mid { --y:100%; --h: calc(100% - 2.6rem); }
-.stop.last .mid { --y:0; --h: 2.6rem; }
 .stop .dot { position:absolute; left:50%; top:2.1rem; width:18px; height:18px; border-radius:50%; transform: translateX(-50%); background: var(--bg); box-shadow: var(--neu-out-sm); border:3px solid var(--gold); z-index:1; }
 .stop .conn { position:absolute; top: calc(2.1rem + 7px); height:3px; width:50%; background: var(--gold); opacity:.55; }
 .stop.edu .conn { left:0; }
@@ -164,6 +173,7 @@ dialog.f-dialog::backdrop { background: rgba(10,10,14,.55); backdrop-filter: blu
   .time-strip { border-radius: var(--r); }
   /* Path: single line on the left */
   .path-heads { display:none; }
+  .cap-top::before, .cap-top::after, .cap-bottom::before { left:22px; }
   .stop { grid-template-columns: 44px 1fr; }
   .stop .mid { grid-column:1; }
   .stop .conn { display:none; }

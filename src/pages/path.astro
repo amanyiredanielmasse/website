@@ -14,7 +14,8 @@ import { stops } from '../data/path';
   <section class="layer page-body">
     <div class="container">
       <div class="path">
-        <div class="path-heads" aria-hidden="true"><span>Education</span><span>Experience</span></div>
+        <div class="cap cap-top" aria-hidden="true"></div>
+        <div class="path-heads" aria-hidden="true"><span>Education</span><i class="sp"></i><span>Experience</span></div>
         {stops.map((s, i) => (
           <div class={`stop ${s.side} ${i === 0 ? 'first' : ''} ${i === stops.length - 1 ? 'last' : ''} ${s.now ? 'now' : ''}`}>
             <div class="stop-card reveal" tabindex="0" role="button" aria-expanded="false">
@@ -29,6 +30,7 @@ import { stops } from '../data/path';
             <div class="mid"><span class="conn"></span><span class="dot"></span></div>
           </div>
         ))}
+        <div class="cap cap-bottom" aria-hidden="true"></div>
       </div>
       <div style="text-align:center;margin-top:3rem">
         <p style="font-family:var(--font-display);font-style:italic;color:var(--gold);font-size:1.3rem">Propter Amorem Dei</p>
