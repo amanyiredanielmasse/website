@@ -7,6 +7,7 @@ export async function GET(context) {
     title: 'Scriptorium · Amanyire Daniel',
     description: 'Essays, notes and stories on faith, AI and innovation.',
     site: context.site,
+    trailingSlash: false,
     items: posts.map((p) => ({ title: p.data.title, pubDate: p.data.date, description: p.data.summary, link: `/scriptorium/${p.id}` })),
   });
 }
