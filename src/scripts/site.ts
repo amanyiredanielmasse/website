@@ -107,3 +107,7 @@ if (viewport && dotsEl) {
   dots.forEach((d, i) => d.addEventListener('click', () => { show(i); start(); }));
   start();
 }
+
+/* Footer year: 2026, then 2026 – 2027 and onwards, updated in the visitor's browser */
+const fy = document.getElementById('footer-year');
+if (fy) { const y = new Date().getFullYear(); fy.textContent = y > 2026 ? `2026 – ${y}` : '2026'; }

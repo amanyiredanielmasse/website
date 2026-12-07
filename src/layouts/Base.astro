@@ -14,6 +14,9 @@ const links = [
 ];
 const here = Astro.url.pathname.replace(/\.html$/, '').replace(/\/index$/, '').replace(/\/$/, '') || '/';
 const isActive = (h: string) => (h === '/' ? here === '/' : here === h || here.startsWith(h + '/'));
+const START_YEAR = 2026;
+const thisYear = new Date().getFullYear();
+const yearRange = thisYear > START_YEAR ? `${START_YEAR} – ${thisYear}` : `${START_YEAR}`;
 const ld = {
   '@context': 'https://schema.org',
   '@graph': [
@@ -95,10 +98,8 @@ const ld = {
 
   <footer>
     <div class="container">
-      <div class="footer-logo">Amanyire Daniel · Domus Dei Uganda ©2026</div>
+      <div class="footer-logo">Amanyire Daniel · Domus Dei Uganda ©<span id="footer-year">{yearRange}</span></div>
       <p class="footer-line"><em>Propter Amorem Dei</em></p>
-      <p class="footer-small">Registered in Uganda · A startup under Makerere Innovation &amp; Incubation Centre</p>
-      <p class="footer-small"><a href="/certificate.pdf" target="_blank" rel="noopener">Certificate of registration</a> · <a href="/rss.xml">RSS</a></p>
     </div>
   </footer>
 
