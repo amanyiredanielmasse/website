@@ -1,120 +1,99 @@
 <div class="tools-grid" id="instruments">
-        <!-- Main tool panel -->
-        <div class="tool-panel">
-          <div class="tool-tab-bar">
-            <button class="tool-tab active" onclick="switchTool('budgetor', this)">💵 Budgetor</button>
-            <button class="tool-tab" onclick="switchTool('fire', this)">🔥 FIRE Calculator</button>
+  <div class="tool-panel">
+    <div class="tool-tab-bar" role="tablist" aria-label="Instruments">
+      <button class="tool-tab active" role="tab" aria-selected="true" aria-controls="tool-budgetor" data-tool="budgetor">💵 Budgetor</button>
+      <button class="tool-tab" role="tab" aria-selected="false" aria-controls="tool-fire" data-tool="fire">🔥 FIRE Calculator</button>
+    </div>
+
+    <!-- BUDGETOR (50/30/20) -->
+    <div class="tool-content active" id="tool-budgetor" role="tabpanel">
+      <p class="tool-note">Enter your monthly figures in UGX. The 50/30/20 rule is a simple guide: about <b>50%</b> of income on needs, <b>30%</b> on wants and <b>20%</b> into savings.</p>
+
+      <div class="budg-row">
+        <label class="budg-label" for="b-income" style="font-weight:600;color:var(--text)">Monthly income</label>
+        <input class="budg-input money" type="text" inputmode="numeric" id="b-income" placeholder="1,500,000" autocomplete="off">
+      </div>
+
+      <div class="tool-sub">Needs <span>aim for 50%</span></div>
+      <div class="budg-row"><label class="budg-label" for="b-rent">Rent / housing</label><input class="budg-input money" data-group="needs" type="text" inputmode="numeric" id="b-rent" placeholder="400,000" autocomplete="off"></div>
+      <div class="budg-row"><label class="budg-label" for="b-food">Food &amp; groceries</label><input class="budg-input money" data-group="needs" type="text" inputmode="numeric" id="b-food" placeholder="250,000" autocomplete="off"></div>
+      <div class="budg-row"><label class="budg-label" for="b-transport">Transport</label><input class="budg-input money" data-group="needs" type="text" inputmode="numeric" id="b-transport" placeholder="100,000" autocomplete="off"></div>
+      <div class="budg-row"><label class="budg-label" for="b-data">Utilities, airtime &amp; data</label><input class="budg-input money" data-group="needs" type="text" inputmode="numeric" id="b-data" placeholder="50,000" autocomplete="off"></div>
+      <div class="budg-row"><label class="budg-label" for="b-school">School fees / tuition</label><input class="budg-input money" data-group="needs" type="text" inputmode="numeric" id="b-school" placeholder="200,000" autocomplete="off"></div>
+      <div class="budg-row"><label class="budg-label" for="b-childcare">Child care</label><input class="budg-input money" data-group="needs" type="text" inputmode="numeric" id="b-childcare" placeholder="150,000" autocomplete="off"></div>
+      <div class="budg-row"><label class="budg-label" for="b-medical">Medical / health</label><input class="budg-input money" data-group="needs" type="text" inputmode="numeric" id="b-medical" placeholder="80,000" autocomplete="off"></div>
+      <div class="budg-row"><label class="budg-label" for="b-debt">Loan / debt repayments</label><input class="budg-input money" data-group="needs" type="text" inputmode="numeric" id="b-debt" placeholder="100,000" autocomplete="off"></div>
+
+      <div class="tool-sub">Wants <span>aim for 30%</span></div>
+      <div class="budg-row"><label class="budg-label" for="b-social">Social / entertainment</label><input class="budg-input money" data-group="wants" type="text" inputmode="numeric" id="b-social" placeholder="100,000" autocomplete="off"></div>
+      <div class="budg-row"><label class="budg-label" for="b-giving">Giving &amp; tithes</label><input class="budg-input money" data-group="wants" type="text" inputmode="numeric" id="b-giving" placeholder="100,000" autocomplete="off"></div>
+      <div class="budg-row"><label class="budg-label" for="b-other">Other expenses</label><input class="budg-input money" data-group="wants" type="text" inputmode="numeric" id="b-other" placeholder="100,000" autocomplete="off"></div>
+
+      <div class="tool-actions"><button type="button" class="chip" id="b-reset">Reset</button></div>
+
+      <div id="b-result" aria-live="polite">
+        <div class="tool-empty" id="b-empty">Add your income and some expenses to see your split.</div>
+        <div class="budg-result" id="b-box" hidden>
+          <div class="grade-head">
+            <div class="grade-circle"><span id="b-grade">—</span></div>
+            <div><div id="b-score" class="grade-score"></div><div id="b-verdict" class="grade-verdict"></div></div>
           </div>
-
-          <!-- BUDGETOR -->
-          <div class="tool-content active" id="tool-budgetor">
-            <p style="font-size:0.85rem;color:var(--text-soft);margin-bottom:1.25rem">Enter your monthly figures in UGX. Numbers format automatically.</p>
-
-            <div class="budg-row">
-              <span class="budg-label" style="font-weight:600;color:var(--text)">Monthly Income</span>
-              <input class="budg-input" type="text" inputmode="numeric" id="b-income" placeholder="1,500,000" oninput="fmtInput(this);calcBudget()">
-            </div>
-            <div style="font-size:0.7rem;text-transform:uppercase;letter-spacing:0.1em;color:var(--gold);margin:0.75rem 0 0.5rem;font-weight:500">Expenses</div>
-            <div class="budg-row">
-              <span class="budg-label">Rent / Housing</span>
-              <input class="budg-input" type="text" inputmode="numeric" id="b-rent" placeholder="400,000" oninput="fmtInput(this);calcBudget()">
-            </div>
-            <div class="budg-row">
-              <span class="budg-label">Food & Groceries</span>
-              <input class="budg-input" type="text" inputmode="numeric" id="b-food" placeholder="250,000" oninput="fmtInput(this);calcBudget()">
-            </div>
-            <div class="budg-row">
-              <span class="budg-label">Transport</span>
-              <input class="budg-input" type="text" inputmode="numeric" id="b-transport" placeholder="100,000" oninput="fmtInput(this);calcBudget()">
-            </div>
-            <div class="budg-row">
-              <span class="budg-label">Utilities</span>
-              <input class="budg-input" type="text" inputmode="numeric" id="b-data" placeholder="50,000" oninput="fmtInput(this);calcBudget()">
-            </div>
-            <div class="budg-row">
-              <span class="budg-label">School Fees / Tuition</span>
-              <input class="budg-input" type="text" inputmode="numeric" id="b-school" placeholder="200,000" oninput="fmtInput(this);calcBudget()">
-            </div>
-            <div class="budg-row">
-              <span class="budg-label">Child Care</span>
-              <input class="budg-input" type="text" inputmode="numeric" id="b-childcare" placeholder="150,000" oninput="fmtInput(this);calcBudget()">
-            </div>
-            <div class="budg-row">
-              <span class="budg-label">Medical / Health</span>
-              <input class="budg-input" type="text" inputmode="numeric" id="b-medical" placeholder="80,000" oninput="fmtInput(this);calcBudget()">
-            </div>
-            <div class="budg-row">
-              <span class="budg-label">Social / Entertainment</span>
-              <input class="budg-input" type="text" inputmode="numeric" id="b-social" placeholder="100,000" oninput="fmtInput(this);calcBudget()">
-            </div>
-            <div class="budg-row">
-              <span class="budg-label">Other Expenses</span>
-              <input class="budg-input" type="text" inputmode="numeric" id="b-other" placeholder="100,000" oninput="fmtInput(this);calcBudget()">
-            </div>
-
-            <div class="budg-result" id="budg-result-box" style="display:none">
-              <div style="display:flex;align-items:center;justify-content:center;gap:1rem;margin-bottom:0.75rem">
-                <div id="b-grade-circle" style="width:64px;height:64px;border-radius:50%;background:var(--bg);box-shadow:var(--neu-out);display:flex;align-items:center;justify-content:center;flex-direction:column;flex-shrink:0">
-                  <span id="b-grade" style="font-family:var(--font-display);font-size:1.8rem;font-weight:600;color:var(--gold);line-height:1">—</span>
-                </div>
-                <div>
-                  <div id="b-score" style="font-size:1rem;font-weight:500;color:var(--text)"></div>
-                  <div id="b-verdict" style="font-size:0.82rem;color:var(--text-mid);margin-top:0.2rem"></div>
-                </div>
-              </div>
-              <div id="b-breakdown" style="margin-top:1rem;text-align:left"></div>
-            </div>
-            <div id="budg-placeholder" style="text-align:center;padding:1.5rem;color:var(--text-soft);font-size:0.85rem">
-              Fill in your income above to see your score
-            </div>
-          </div>
-
-          <!-- FIRE CALCULATOR -->
-          <div class="tool-content" id="tool-fire">
-            <p style="font-size:0.85rem;color:var(--text-soft);margin-bottom:1.5rem">FIRE = Financial Independence, Retire Early. How long until you can retire?</p>
-
-            <div class="budg-row">
-              <span class="budg-label">Current Age</span>
-              <input class="budg-input" type="number" id="f-age" placeholder="28" oninput="calcFire()">
-            </div>
-            <div class="budg-row">
-              <span class="budg-label">Monthly Income (UGX)</span>
-              <input class="budg-input" type="number" id="f-income" placeholder="2,000,000" oninput="calcFire()">
-            </div>
-            <div class="budg-row">
-              <span class="budg-label">Monthly Expenses (UGX)</span>
-              <input class="budg-input" type="number" id="f-expense" placeholder="1,200,000" oninput="calcFire()">
-            </div>
-            <div class="budg-row">
-              <span class="budg-label">Current Savings (UGX)</span>
-              <input class="budg-input" type="number" id="f-savings" placeholder="5,000,000" oninput="calcFire()">
-            </div>
-            <div class="budg-row">
-              <span class="budg-label">Expected Return (%/yr)</span>
-              <input class="budg-input" type="number" id="f-return" placeholder="8" oninput="calcFire()">
-            </div>
-
-            <div class="fire-result" id="fire-result" style="display:none">
-              <div class="fire-row"><span class="label">FIRE Number (25× expenses)</span><span class="val" id="f-firenum">—</span></div>
-              <div class="fire-row"><span class="label">Years to FIRE</span><span class="val" id="f-years">—</span></div>
-              <div class="fire-row"><span class="label">Retirement Age</span><span class="val" id="f-retage">—</span></div>
-              <div class="fire-row"><span class="label">Monthly Savings Rate</span><span class="val" id="f-rate">—</span></div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Coming soon slot -->
-        <div style="display:flex;flex-direction:column;gap:1.5rem">
-          <div class="coming-soon">
-            <div class="cs-icon">⚙️</div>
-            <h3 style="margin-bottom:0.5rem;font-size:1.1rem">Next tool incoming</h3>
-            <p style="font-size:0.85rem">I'm always building something new.<br>Check back soon.</p>
-          </div>
-          <div class="tool-panel" style="text-align:center;padding:1.5rem">
-            <p style="font-size:0.8rem;color:var(--text-soft);margin:0">These tools are free, always.<br>
-            <em style="font-family:var(--font-display);color:var(--gold)">Because useful things should be free.</em></p>
-          </div>
+          <div class="bars" id="b-bars"></div>
+          <div id="b-table"></div>
+          <div class="tool-tip" id="b-tip"></div>
         </div>
       </div>
     </div>
-  
+
+    <!-- FIRE -->
+    <div class="tool-content" id="tool-fire" role="tabpanel">
+      <p class="tool-note"><b>FIRE</b> means Financial Independence, Retire Early: having enough invested that its returns can cover your spending. Everything here is in today's shillings, so rising prices are already accounted for.</p>
+
+      <div class="budg-row"><label class="budg-label" for="f-age">Current age</label><input class="budg-input" type="text" inputmode="numeric" id="f-age" placeholder="28" autocomplete="off"></div>
+      <div class="budg-row"><label class="budg-label" for="f-income">Monthly income (UGX)</label><input class="budg-input money" type="text" inputmode="numeric" id="f-income" placeholder="2,000,000" autocomplete="off"></div>
+      <div class="budg-row"><label class="budg-label" for="f-expense">Monthly expenses (UGX)</label><input class="budg-input money" type="text" inputmode="numeric" id="f-expense" placeholder="1,200,000" autocomplete="off"></div>
+      <div class="budg-row"><label class="budg-label" for="f-savings">Current savings &amp; investments (UGX)</label><input class="budg-input money" type="text" inputmode="numeric" id="f-savings" placeholder="5,000,000" autocomplete="off"></div>
+
+      <div class="tool-sub">Assumptions <span>you can change these</span></div>
+      <div class="budg-row"><label class="budg-label" for="f-return">Expected return (% a year)</label><input class="budg-input pct" type="text" inputmode="decimal" id="f-return" value="12" autocomplete="off"></div>
+      <div class="budg-row"><label class="budg-label" for="f-inflation">Inflation (% a year)</label><input class="budg-input pct" type="text" inputmode="decimal" id="f-inflation" value="7" autocomplete="off"></div>
+      <div class="budg-row"><label class="budg-label" for="f-wr">Withdrawal rate (% a year)</label><input class="budg-input pct" type="text" inputmode="decimal" id="f-wr" value="4" autocomplete="off"></div>
+      <details class="tool-why">
+        <summary>Where do these defaults come from?</summary>
+        <p>Set in December 2026. Uganda's annual inflation was <b>7.2% in November 2026</b> (UBOS), and the Bank of Uganda expects 7.5% to 8% over the next 12 months. Government bond yields ran roughly <b>12.5% to 16%</b> in mid-2026, depending on how long you lend. I used 12% to leave room for tax and fees. Your real growth is the return minus inflation, here about 4.7% a year. The 4% withdrawal rate is the classic rule of thumb; a lower number is safer. Update all three as the market moves.</p>
+      </details>
+
+      <div class="tool-actions"><button type="button" class="chip" id="f-reset">Reset</button></div>
+
+      <div id="f-result" aria-live="polite">
+        <div class="tool-empty" id="f-empty">Add your age, income and expenses to see your path.</div>
+        <div class="fire-result" id="f-box" hidden>
+          <div class="fire-msg" id="f-msg"></div>
+          <div id="f-rows">
+            <div class="fire-row"><span class="label">FIRE number (today's money)</span><span class="val" id="f-num">—</span></div>
+            <div class="fire-row"><span class="label">Years to FIRE</span><span class="val" id="f-years">—</span></div>
+            <div class="fire-row"><span class="label">Retirement age</span><span class="val" id="f-retage">—</span></div>
+            <div class="fire-row"><span class="label">Savings rate</span><span class="val" id="f-rate">—</span></div>
+            <div class="fire-row"><span class="label">That number in future shillings</span><span class="val" id="f-future">—</span></div>
+          </div>
+          <div id="f-chart" class="fire-chart"></div>
+          <div class="tool-tip" id="f-whatif"></div>
+        </div>
+      </div>
+    </div>
+
+    <p class="tool-disclaimer">These tools give rough estimates to help you think. They are not financial advice, and nothing you type leaves your browser.</p>
+  </div>
+
+  <div style="display:flex;flex-direction:column;gap:1.5rem">
+    <div class="coming-soon">
+      <div class="cs-icon">⚙️</div>
+      <h3 style="margin-bottom:0.5rem;font-size:1.1rem">Next tool incoming</h3>
+      <p style="font-size:0.85rem">I'm always building something new.<br>Check back soon.</p>
+    </div>
+    <div class="tool-panel" style="text-align:center;padding:1.5rem">
+      <p style="font-size:0.8rem;color:var(--text-soft);margin:0">These tools are free, always.<br>
+      <em style="font-family:var(--font-display);color:var(--gold)">Because useful things should be free.</em></p>
+    </div>
+  </div>
+</div>

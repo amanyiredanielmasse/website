@@ -2,7 +2,6 @@
 import Base from '../layouts/Base.astro';
 import { getCollection, render } from 'astro:content';
 import tools from '../components/InstrumentsGrid.html?raw';
-import toolsJs from '../components/instruments.js?raw';
 
 const items = (await getCollection('foundry')).sort((a, b) => a.data.order - b.data.order);
 const rendered = await Promise.all(items.map(async (e) => ({ e, Content: (await render(e)).Content })));
@@ -65,7 +64,7 @@ const statuses = ['Live', 'Building', 'Experimenting', 'Paused', 'Retired'].filt
   </section>
 </Base>
 
-<script is:inline set:html={toolsJs}></script>
+<script>import '../scripts/instruments.ts';</script>
 <script>
   const cards = document.querySelectorAll<HTMLElement>('.f-card');
   document.querySelectorAll<HTMLButtonElement>('[data-open]').forEach((b) => b.addEventListener('click', () => {
