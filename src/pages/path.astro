@@ -2,44 +2,31 @@
 import Base from '../layouts/Base.astro';
 import { stops } from '../data/path';
 ---
-<Base title="The Path · Amanyire Daniel" description="How a seminarian, philosopher, nurse and counsellor became a builder of AI. The road from primary school to Domus Dei Uganda." path="/path">
+<Base title="The Path · Amanyire Daniel" description="From seminary and philosophy to nursing and counselling, and now AI: the road to Domus Dei Uganda, from the present back to the beginning." path="/path">
   <section class="layer page-head">
     <div class="container">
       <div class="section-label">the path</div>
       <h1>Down memory lane,<br><em class="italic gold">from where I stand.</em></h1>
-      <p class="lede">We start at the present and walk backwards. The road forks into two: faith and formation on one side, care, mind and learning on the other. They meet again here. Hover over a stop, or tap it, to open it.</p>
-      <div class="legend">
-        <span><i style="background:var(--rail-f)"></i>Faith &amp; formation</span>
-        <span><i style="background:var(--rail-m)"></i>Care, mind &amp; learning</span>
-        <span><i style="background:var(--gold)"></i>Where the road is one</span>
-      </div>
+      <p class="lede">One line, read from the top: where I am now, and every step back to where I began. What I learned sits on the left, what I did on the right. Hover over a stop, or tap it, to open it.</p>
     </div>
   </section>
 
   <section class="layer page-body">
     <div class="container">
       <div class="path">
+        <div class="path-heads" aria-hidden="true"><span>Education</span><span>Experience</span></div>
         {stops.map((s, i) => (
-          <div class={`stop ${s.track} ${i === 0 ? 'first' : ''} ${i === stops.length - 1 ? 'last' : ''} ${s.now ? 'now' : ''}`}>
-            {s.track === 'faith' && <div class="stop-card reveal" tabindex="0" role="button" aria-expanded="false">
-              <div class="years">{s.years}</div><h3>{s.title}</h3>{s.place && <div class="place">{s.place}</div>}
+          <div class={`stop ${s.side} ${i === 0 ? 'first' : ''} ${i === stops.length - 1 ? 'last' : ''} ${s.now ? 'now' : ''}`}>
+            <div class="stop-card reveal" tabindex="0" role="button" aria-expanded="false">
+              <div class="kind-tag">{s.side === 'edu' ? 'Education' : 'Experience'}</div>
+              <div class="years">{s.years}</div>
+              <h3>{s.title}</h3>
+              {s.place && <div class="place">{s.place}</div>}
               <p class="line">{s.line}</p>
               <div class="detail"><div><ul>{s.details.map((d) => <li>{d}</li>)}</ul></div></div>
               <div class="hint">hover or tap</div>
-            </div>}
+            </div>
             <div class="mid"><span class="conn"></span><span class="dot"></span></div>
-            {s.track === 'mind' && <div class="stop-card reveal" tabindex="0" role="button" aria-expanded="false">
-              <div class="years">{s.years}</div><h3>{s.title}</h3>{s.place && <div class="place">{s.place}</div>}
-              <p class="line">{s.line}</p>
-              <div class="detail"><div><ul>{s.details.map((d) => <li>{d}</li>)}</ul></div></div>
-              <div class="hint">hover or tap</div>
-            </div>}
-            {s.track === 'both' && <div class="stop-card reveal" tabindex="0" role="button" aria-expanded="false">
-              <div class="years">{s.years}</div><h3>{s.title}</h3>{s.place && <div class="place">{s.place}</div>}
-              <p class="line">{s.line}</p>
-              <div class="detail"><div><ul>{s.details.map((d) => <li>{d}</li>)}</ul></div></div>
-              <div class="hint">hover or tap</div>
-            </div>}
           </div>
         ))}
       </div>
