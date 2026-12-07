@@ -8,10 +8,10 @@ const items = (await getCollection('foundry')).sort((a, b) => a.data.order - b.d
 const rendered = await Promise.all(items.map(async (e) => ({ e, Content: (await render(e)).Content })));
 const statuses = ['Live', 'Building', 'Experimenting', 'Paused', 'Retired'].filter((s) => items.some((i) => i.data.status === s));
 ---
-<Base title="The Foundry · Amanyire Daniel" description="Everything Amanyire Daniel is building at Domus Dei Uganda, with honest status: AMOOTI, FarmAgent, IBU Directory, E-Invite, UgAgent and local-language translation research." path="/foundry">
+<Base title="Foundry · Amanyire Daniel" description="Everything Amanyire Daniel is building at Domus Dei Uganda, with honest status: AMOOTI, FarmAgent, IBU Directory, E-Invite, UgAgent and local-language translation research." path="/foundry">
   <section class="layer page-head">
     <div class="container">
-      <div class="section-label">the foundry</div>
+      <div class="section-label">foundry</div>
       <h1>Where things are<br><em class="italic gold">made, tested and broken.</em></h1>
       <p class="lede">Everything I'm working on, with its honest status. The field moves fast, so some of this will change, get replaced or be retired. Tap any project to see what it is, what's working and what isn't.</p>
     </div>

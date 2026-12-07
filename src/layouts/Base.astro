@@ -8,8 +8,8 @@ const url = new URL(path, 'https://domusdeiug.com').href.replace(/\/$/, '/');
 const links = [
   { href: '/', label: 'Home' },
   { href: '/path', label: 'The Path' },
-  { href: '/foundry', label: 'The Foundry' },
-  { href: '/scriptorium', label: 'The Scriptorium' },
+  { href: '/foundry', label: 'Foundry' },
+  { href: '/scriptorium', label: 'Scriptorium' },
   { href: '/contact', label: 'Contact' },
 ];
 const here = Astro.url.pathname.replace(/\.html$/, '').replace(/\/index$/, '').replace(/\/$/, '') || '/';
@@ -46,7 +46,7 @@ const ld = {
   <meta name="description" content={description} />
   <meta name="author" content="Amanyire Daniel" />
   <link rel="canonical" href={url} />
-  <link rel="alternate" type="application/rss+xml" title="The Scriptorium" href="/rss.xml" />
+  <link rel="alternate" type="application/rss+xml" title="Scriptorium" href="/rss.xml" />
   <meta property="og:title" content={title} />
   <meta property="og:description" content={description} />
   <meta property="og:type" content={type} />

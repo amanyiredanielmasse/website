@@ -5,10 +5,10 @@ const posts = (await getCollection('scriptorium', (p) => !p.data.draft)).sort((a
 const fmt = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
 const filters = ['AI', 'Faith', 'Innovation', 'Philosophy', 'Fiction', 'Life'].filter((t) => posts.some((p) => p.data.tags.includes(t as any)));
 ---
-<Base title="The Scriptorium · Amanyire Daniel" description="Essays, notes and short stories by Amanyire Daniel on faith, AI, innovation and philosophy." path="/scriptorium">
+<Base title="Scriptorium · Amanyire Daniel" description="Essays, notes and short stories by Amanyire Daniel on faith, AI, innovation and philosophy." path="/scriptorium">
   <section class="layer page-head">
     <div class="container">
-      <div class="section-label">the scriptorium</div>
+      <div class="section-label">scriptorium</div>
       <h1>A room for<br><em class="italic gold">writing things down.</em></h1>
       <p class="lede">Essays on faith, notes on AI and innovation, and short stories. A scriptorium is where monks once copied and wrote by hand; this is mine. <a href="/rss.xml" style="color:var(--gold)">Subscribe by RSS.</a></p>
     </div>

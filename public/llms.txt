@@ -7,8 +7,8 @@ Three threads run through everything: AI (software and products), Faith (what it
 ## Pages
 - [Home](https://domusdeiug.com/): who he is and why he builds
 - [The Path](https://domusdeiug.com/path): his journey from primary school to AI
-- [The Foundry](https://domusdeiug.com/foundry): everything being built, with honest status
-- [The Scriptorium](https://domusdeiug.com/scriptorium): essays, notes and short stories on faith, AI and innovation
+- [Foundry](https://domusdeiug.com/foundry): everything being built, with honest status
+- [Scriptorium](https://domusdeiug.com/scriptorium): essays, notes and short stories on faith, AI and innovation
 - [Contact](https://domusdeiug.com/contact)
 
 ## Products (see the Foundry for current status)
