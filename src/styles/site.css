@@ -86,7 +86,8 @@ footer .footer-small a { color: inherit; text-decoration: underline; text-underl
 .stop .mid { grid-column:2; grid-row:1; align-self:stretch; position:relative; --y:0; --h:100%;
   background: linear-gradient(var(--gold), var(--gold)) 50% var(--y) / 3px var(--h) no-repeat; }
 .stop.first .mid { --y:100%; --h:100%; } /* runs a little above the first dot, stopping short of the headings */
-.stop.last .mid { --y:0; --h: calc(2.6rem + 2.5rem); } /* runs a little below the last dot */
+.stop.last .mid { --y:0; --h:100%; } /* runs down past the last card */
+.stop.last.edu .stop-card, .stop.last.exp .stop-card { margin-bottom: 3.2rem; }
 .stop .dot { position:absolute; left:50%; top:2.1rem; width:18px; height:18px; border-radius:50%; transform: translateX(-50%); background: var(--bg); box-shadow: var(--neu-out-sm); border:3px solid var(--gold); z-index:1; }
 .stop .conn { position:absolute; top: calc(2.1rem + 7px); height:3px; width:50%; background: var(--gold); opacity:.55; }
 .stop.edu .conn { left:0; }
