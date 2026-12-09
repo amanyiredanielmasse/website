@@ -234,3 +234,7 @@ dialog.f-dialog::backdrop { background: rgba(10,10,14,.55); backdrop-filter: blu
 #hero .time-strip .clock-digit { font-size:1rem; padding:.1rem .35rem; }
 #hero .time-strip .clock-lbl { font-size:.6rem; }
 #hero .time-strip .ts-motto { font-size:.85rem; }
+
+/* Hero counter as a pressed-in depression */
+#hero .time-strip { box-shadow: var(--neu-in); padding: .75rem 1.5rem; }
+#hero .time-strip .clock-digit { box-shadow: var(--neu-in); border-radius: 8px; padding: .2rem .45rem; }
