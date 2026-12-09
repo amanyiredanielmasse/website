@@ -13,6 +13,8 @@ Three threads run through everything: AI (software and products), Faith (what it
 
 ## Products (see the Foundry for current status)
 - AMOOTI: AI mentor for offline tutelage and instruction, for Ugandan secondary students
+- Domus Dei Deuterocanonical Study Bible: Douay-Rheims study Bible with commentaries, Strong's and an encyclopedia, fully offline (https://thestudybible.domusdeiug.com)
+- Domus Dei Catholic Digital Hymnal: searchable, offline Catholic hymnal (https://hymnal.domusdeiug.com)
 - FarmAgent: offline-friendly farm records for livestock operations
 - IBU Directory: AI-powered local business directory
 - E-Invite: mobile-first digital event invitations
