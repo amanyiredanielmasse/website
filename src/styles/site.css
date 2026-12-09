@@ -22,17 +22,17 @@ footer .footer-small a { color: inherit; text-decoration: underline; text-underl
 .page-body { margin-top: 0; border-radius: 32px 32px 0 0; padding-top: 4rem; }
 
 /* ---- Home hero: the calling card ---- */
-.hero-grid.calling { grid-template-columns: 1.2fr .8fr; align-items: stretch; padding-top: 6rem; }
-.calling-card { padding: 3.25rem 3rem; border-radius: var(--r); background: var(--bg); box-shadow: var(--neu-out); display: flex; flex-direction: column; justify-content: center; }
-.calling-card .who { display:flex; align-items:center; gap:1rem; margin-bottom: 1.75rem; }
+.hero-grid.calling { grid-template-columns: 1.2fr .8fr; align-items: center; padding-top: 6rem; }
+.calling-card { padding: 0; display: flex; flex-direction: column; justify-content: center; }
+.calling-card .who { display:flex; align-items:center; margin-bottom: 1.75rem; }
 .calling-card .who img { width: 64px; height: 64px; object-fit: contain; }
 .calling-card .who span { font-size:.75rem; letter-spacing:.15em; text-transform:uppercase; color: var(--text-soft); line-height:1.5; }
-.calling-card .who b { display:block; font-family: var(--font-display); font-size: 1.35rem; font-weight:500; letter-spacing:0; text-transform:none; color: var(--text); }
+.calling-card .who b { display:block; font-family: var(--font-display); font-size: 1.6rem; font-weight:500; letter-spacing:0; text-transform:none; color: var(--text); }
 .calling-card h1 { margin: .5rem 0 1.25rem; }
 .calling-card h1 em { font-style: italic; color: var(--gold); }
 .calling-card .hero-sub { font-size: 1.1rem; max-width: 560px; margin-bottom: 2rem; }
 .calling-card .hero-cta-group { display:flex; gap:1rem; flex-wrap:wrap; margin-bottom: 1.75rem; }
-.hero-right-col { display:flex; flex-direction:column; gap:1.25rem; }
+.hero-right-col { display:flex; flex-direction:column; justify-content:center; gap:1.25rem; }
 .theme-card { display:flex; gap:1.1rem; align-items:flex-start; padding:1.4rem 1.5rem; border-radius: var(--r); background: var(--bg); box-shadow: var(--neu-out); text-decoration:none; color:inherit; transition: transform .3s ease, box-shadow .3s ease; }
 .theme-card:hover { transform: translateY(-4px); }
 .theme-card:active { box-shadow: var(--neu-in-sm); transform:none; }
@@ -51,7 +51,7 @@ footer .footer-small a { color: inherit; text-decoration: underline; text-underl
 .thread a.more:hover { text-decoration: underline; text-underline-offset:3px; }
 
 /* ---- Time strip ---- */
-.time-strip { margin-top: 3.5rem; display:flex; align-items:center; justify-content:center; gap:1.25rem 2rem; flex-wrap:wrap; padding:1.25rem 2rem; border-radius: 999px; background: var(--bg); box-shadow: var(--neu-in-sm); }
+.time-strip { margin-top: 3rem; display:flex; align-items:center; justify-content:center; gap:1.25rem 2rem; flex-wrap:wrap; padding:1.25rem 2rem; border-radius: 999px; background: var(--bg); box-shadow: var(--neu-in-sm); }
 .time-strip .ts-label { font-size:.72rem; letter-spacing:.14em; text-transform:uppercase; color: var(--text-soft); }
 .time-strip .ts-units { display:flex; gap:1.25rem; align-items:baseline; }
 .time-strip .ts-unit { display:flex; align-items:baseline; gap:.35rem; }
@@ -165,7 +165,6 @@ dialog.f-dialog::backdrop { background: rgba(10,10,14,.55); backdrop-filter: blu
   .threads { grid-template-columns: 1fr; }
 }
 @media (max-width: 720px) {
-  .calling-card { padding: 2.25rem 1.6rem; }
   .page-head { padding-top: 7rem; }
   .time-strip { border-radius: var(--r); }
   /* Path: single line on the left */
@@ -220,3 +219,10 @@ dialog.f-dialog::backdrop { background: rgba(10,10,14,.55); backdrop-filter: blu
 .fire-chart:empty { display:none; }
 .fire-chart svg { width:100%; height:auto; display:block; }
 @media (max-width: 720px) { .budg-label { padding-right:0; } }
+
+/* Hero: keep the container full width (its parent centres and would otherwise shrink it) */
+#hero > .container { width: 100%; }
+.calling-card .hero-eyebrow, .calling-card .hero-africa-badge { align-self: flex-start; }
+.calling-card .hero-eyebrow, .calling-card .hero-africa-badge { margin-left: 0; margin-right: auto; }
+.calling-card .hero-cta-group { justify-content: flex-start; }
+.calling-card .hero-title, .calling-card .who { text-align: left; }

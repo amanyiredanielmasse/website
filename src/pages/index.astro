@@ -15,13 +15,13 @@ if (m < 0) { y--; m += 12; }
 const d = Math.max(0, Math.floor((n.getTime() - new Date(O.getFullYear() + y, O.getMonth() + m, O.getDate()).getTime()) / 86400000));
 const p2 = (v: number) => String(Math.max(0, v)).padStart(2, '0');
 
-const threads = [
-  { k: 'AI', href: '/foundry', title: 'AI', short: 'The software I build.',
-    body: 'Products and research that put artificial intelligence to work for ordinary people: an AI mentor for students, tools for farmers and small businesses, and models that speak Ugandan languages.', more: 'See the Foundry →' },
-  { k: 'Faith', href: '/scriptorium', title: 'Faith', short: 'Why I build.',
-    body: 'I believe in God, and I believe the work of my hands is a way of serving Him. Faith is not a section of my life. It is the reason the rest of it exists.', more: 'Read the Scriptorium →' },
-  { k: 'Innovation', href: '/foundry', title: 'Innovation', short: 'How I try to make things better.',
-    body: 'Most of my research is for one purpose: finding better ways of doing things. I try ideas, I test them honestly, and I keep what works for people.', more: 'See what is in progress →' },
+const pillars = [
+  { k: 'AI', title: 'AI',
+    body: 'Products and research that put artificial intelligence to work for ordinary people: an AI mentor for students, tools for farmers and small businesses, and models that speak Ugandan languages.' },
+  { k: 'Philosophy', title: 'Philosophy',
+    body: 'I studied philosophy, and it taught me to ask better questions before reaching for answers: what is good, who is being served, who is being left out. It is the lens I bring to everything I build.' },
+  { k: 'Religion', title: 'Religion',
+    body: 'I believe in God, and I believe the work of my hands is a way of serving Him. Faith is not a section of my life. It is the reason the rest of it exists.' },
 ];
 ---
 <Base title="Amanyire Daniel · Engineering the future | Domus Dei Uganda" description="Builder, educator and thinker from Uganda. AI, faith and innovation: technology that serves people, made under Domus Dei Uganda." path="/">
@@ -31,13 +31,9 @@ const threads = [
     <div class="container">
       <div class="hero-grid calling">
         <div class="calling-card reveal">
-          <div class="who">
-            <img src="/logo.png" alt="Domus Dei Uganda logo" width="64" height="64" />
-            <span><b>Amanyire Daniel</b>Builder · Educator · Thinker</span>
-          </div>
+          <div class="who"><span><b>Amanyire Daniel</b>AI · Philosophy · Religion</span></div>
           <div class="hero-eyebrow"><span class="pulse"></span> Domus Dei Uganda</div>
           <h1 class="hero-title">Engineering<br>the <em>future.</em></h1>
-          <p class="hero-sub">Formed in philosophy and faith, building AI for the people the future usually forgets. Technology that serves people, made from Uganda, for the love of God.</p>
           <div class="hero-cta-group">
             <a href="/foundry" class="btn btn-outline-gold">See what I'm building</a>
             <a href="/path" class="btn btn-soft">Walk the path</a>
@@ -46,33 +42,35 @@ const threads = [
         </div>
 
         <div class="hero-right-col reveal s2">
-          {threads.map((t) => (
-            <a class="theme-card" href={t.href}>
-              <span class="theme-ico"><svg viewBox="0 0 24 24" aria-hidden="true" set:html={icons[t.k]} /></span>
-              <span><span class="hc-cat">{t.title}</span><span class="hc-title">{t.short}</span></span>
-            </a>
-          ))}
           <div class="quote-rotator" id="quoteRotator">
             <div class="quote-viewport" id="quoteViewport"></div>
             <div class="quote-dots" id="quoteDots"></div>
           </div>
         </div>
       </div>
+      <div class="time-strip reveal">
+          <span class="ts-label">Domus Dei, building since March 2026</span>
+          <span class="ts-units">
+            <span class="ts-unit"><span class="clock-digit" id="ck-yrs">{p2(y)}</span><span class="clock-lbl">yrs</span></span>
+            <span class="ts-unit"><span class="clock-digit" id="ck-mos">{p2(m)}</span><span class="clock-lbl">mo</span></span>
+            <span class="ts-unit"><span class="clock-digit" id="ck-days">{p2(d)}</span><span class="clock-lbl">days</span></span>
+          </span>
+          <span class="ts-motto">Propter Amorem Dei</span>
+        </div>
     </div>
   </section>
 
   <section class="layer" id="threads">
     <div class="container">
-      <div class="section-label">three threads</div>
-      <h2 style="margin-bottom:.5rem">One life,<br><em class="italic gold">three threads.</em></h2>
+      <div class="section-label">three pillars</div>
+      <h2 style="margin-bottom:.5rem">One life,<br><em class="italic gold">three pillars.</em></h2>
       <p style="max-width:560px">I am a solo builder, so there is no team to hide behind. What I make comes from what I believe, and what I believe shapes how I think.</p>
       <div class="threads">
-        {threads.map((t, i) => (
+        {pillars.map((t, i) => (
           <div class={`thread reveal s${i + 1}`}>
             <span class="theme-ico"><svg viewBox="0 0 24 24" aria-hidden="true" set:html={icons[t.k]} /></span>
             <h3>{t.title}</h3>
             <p>{t.body}</p>
-            <a class="more" href={t.href}>{t.more}</a>
           </div>
         ))}
       </div>
@@ -113,16 +111,6 @@ const threads = [
             <p>AI is not something that should simply happen to Africa; it is something we must actively be part of. If we build with intention, context and care, we can shape how it serves our people. From AI tutors aligned with local curricula to agents that support local businesses, I am focused on making advanced AI work for everyday African lives.</p>
           </div>
         </div>
-      </div>
-
-      <div class="time-strip reveal">
-        <span class="ts-label">Domus Dei, building since March 2026</span>
-        <span class="ts-units">
-          <span class="ts-unit"><span class="clock-digit" id="ck-yrs">{p2(y)}</span><span class="clock-lbl">yrs</span></span>
-          <span class="ts-unit"><span class="clock-digit" id="ck-mos">{p2(m)}</span><span class="clock-lbl">mo</span></span>
-          <span class="ts-unit"><span class="clock-digit" id="ck-days">{p2(d)}</span><span class="clock-lbl">days</span></span>
-        </span>
-        <span class="ts-motto">Propter Amorem Dei</span>
       </div>
     </div>
   </section>
