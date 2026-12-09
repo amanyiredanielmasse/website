@@ -228,9 +228,9 @@ dialog.f-dialog::backdrop { background: rgba(10,10,14,.55); backdrop-filter: blu
 .calling-card .hero-title, .calling-card .who { text-align: left; }
 
 /* Hero counter: compact, left-aligned, at the end of the intro */
-.calling-card .time-strip { align-self:flex-start; margin-top:2rem; padding:.6rem 1.25rem; gap:.35rem 1.1rem; justify-content:flex-start; border-radius:28px; }
-.calling-card .time-strip .ts-label { font-size:.6rem; letter-spacing:.12em; }
-.calling-card .time-strip .ts-units { gap:.8rem; }
-.calling-card .time-strip .clock-digit { font-size:1rem; padding:.1rem .35rem; }
-.calling-card .time-strip .clock-lbl { font-size:.6rem; }
-.calling-card .time-strip .ts-motto { font-size:.85rem; }
+#hero .time-strip { width:fit-content; max-width:100%; margin-top:4rem; padding:.6rem 1.25rem; gap:.35rem 1.1rem; justify-content:flex-start; border-radius:28px; }
+#hero .time-strip .ts-label { font-size:.6rem; letter-spacing:.12em; }
+#hero .time-strip .ts-units { gap:.8rem; }
+#hero .time-strip .clock-digit { font-size:1rem; padding:.1rem .35rem; }
+#hero .time-strip .clock-lbl { font-size:.6rem; }
+#hero .time-strip .ts-motto { font-size:.85rem; }
